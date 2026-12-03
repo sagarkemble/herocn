@@ -7,6 +7,25 @@ Read this file first in a new chat. It is the source of truth for **what this re
 **GitHub skills install name:** `sagarkemble/herocn`  
 **Live site:** https://herocn.sagarkemble.dev
 
+## 0. Project perspective
+
+**herocn is HeroUI in the shadcn ecosystem.** The project is for developers who want shadcn's open, copyable source and primitive flexibility without hand-tuning every token, state, radius, focus ring, and motion detail before the UI feels premium.
+
+The core decision is a strict two-layer split:
+
+- **Primitive layer:** keep the consumer's shadcn implementation and API (Base UI or Radix, exports, props, and accessibility behaviour).
+- **Experience layer:** apply the HeroUI visual language through tokens, class tables, interaction motion, page composition, and a live design-system preview.
+
+That makes herocn a reskin and workflow, not a closed component dependency or a primitive migration. The source remains inspectable and owned by the consumer after installation.
+
+The north-star workflow is:
+
+`shadcn project → HeroUI visual language → theme customization → design-system preview → HeroUI page taste`
+
+The four skills map to that workflow: `shadcn-to-heroui` establishes the kit, `heroui-customize` changes its tokens, `visualize-design-system` gives the project a reusable design-system/landing preview, and `heroui-taste` composes pages so the result feels intentional rather than like a generic component catalog. The workflow is the contract; individual skill procedures can continue to evolve.
+
+Every project using this approach should be able to show its design system as part of the product, not as a one-off page built after the “real” UI is finished. `/themes`, the component pages, and the preview templates are therefore first-class product surfaces and reference implementations.
+
 ---
 
 ## 1. One-sentence purpose

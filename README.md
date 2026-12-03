@@ -6,6 +6,16 @@ Next.js app that restyles shadcn/ui (Base UI, nova) to HeroUI v3 and **publishes
 
 Live site: [https://herocn.sagarkemble.dev](https://herocn.sagarkemble.dev). Docs: [REGISTRY.md](./REGISTRY.md). Catalog: [/registry](https://herocn.sagarkemble.dev/registry). JSON: [/r/registry.json](https://herocn.sagarkemble.dev/r/registry.json).
 
+## Project perspective
+
+**herocn is HeroUI in the shadcn ecosystem:** HeroUI's premium visual language with shadcn's open, copyable source and familiar primitives. It keeps the primitive layer (Base UI or Radix, props, exports, and accessibility) and improves the experience layer (tokens, states, motion, composition, and a live design-system preview).
+
+The intended workflow is:
+
+`shadcn → shadcn-to-heroui → heroui-customize → visualize-design-system → heroui-taste`
+
+The goal is that every project can ship its own design-system page and tune it as part of normal product work, rather than treating that page as a separate afterthought. See the [full project perspective and rules](./docs/PROJECT.md).
+
 ```bash
 npx shadcn@latest registry add "@herocn=https://herocn.sagarkemble.dev/r/{name}.json"
 npx shadcn@latest add @herocn/button

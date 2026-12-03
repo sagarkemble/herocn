@@ -4,6 +4,21 @@ Language for the demo, `@herocn` registry, and agent skills that restyle shadcn 
 
 ## Language
 
+**HeroUI in the shadcn ecosystem**:
+The project perspective: preserve shadcn's open source and primitive layer while applying HeroUI's premium visual language and page taste. This is the canonical description of herocn.
+
+**Primitive layer**:
+The underlying shadcn implementation (Base UI or Radix), including exports, props, semantics, and accessibility behaviour.
+
+**Experience layer**:
+The tokens, class tables, state styling, motion, page composition, and previews that make the kit feel like HeroUI.
+
+**Design-system preview**:
+A first-class route that lets a project inspect and tune its tokens, components, and representative product surfaces. In this repo, `/themes` and the component pages are the reference implementation.
+
+**Skill pipeline**:
+The intended sequence `shadcn-to-heroui` → `heroui-customize` → `visualize-design-system` → `heroui-taste`. A project may use only the stages it needs, but the sequence explains how the pieces fit together.
+
 **herocn**:
 The product in this repo: demo site, shadcn registry namespace `@herocn`, and published skills. Not an npm component library.
 _Avoid_: s2h-landing, HeroUI (as the package)

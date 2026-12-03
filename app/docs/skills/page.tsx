@@ -53,7 +53,7 @@ export default function SkillsCatalogPage() {
       <section className="mb-6 flex flex-col gap-3">
         <DocsH1>Agent skills</DocsH1>
         <DocsLead>
-          Four Cursor / Claude / Codex skills. Restyle shadcn to the HeroUI look, apply a theme, copy preview routes, or compose pages. Install with the skills CLI, or download a zip on each skill page.
+          Four Cursor / Claude / Codex skills for the herocn workflow: bring HeroUI&apos;s visual language to shadcn, customize its tokens, give the project a design-system preview, and compose pages with HeroUI taste. Install with the skills CLI, or download a zip on each skill page.
         </DocsLead>
       </section>
 

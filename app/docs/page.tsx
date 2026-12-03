@@ -14,6 +14,7 @@ export const metadata = {
 };
 
 const toc: TocItem[] = [
+  {id: "perspective", title: "Project perspective", depth: 2},
   {id: "what-it-is", title: "What herocn is", depth: 2},
   {id: "what-it-is-not", title: "What it is not", depth: 2},
   {id: "paths", title: "Three paths", depth: 2},
@@ -50,6 +51,14 @@ export default function DocsIntroductionPage() {
           herocn is how you keep shadcn and still look like HeroUI v3. The CLI copies source into your app. Nothing is published as an npm component package.
         </DocsLead>
       </section>
+
+      <DocsH2 id="perspective">Project perspective</DocsH2>
+      <DocsP>
+        herocn is <strong>HeroUI in the shadcn ecosystem</strong>: HeroUI&apos;s premium visual language with shadcn&apos;s open, copyable source and familiar primitives. The primitive layer stays in place; the experience layer adds the tokens, state styling, motion, page composition, and previews that make the result feel intentional.
+      </DocsP>
+      <DocsP>
+        The workflow is <code className="font-mono text-foreground">shadcn → shadcn-to-heroui → heroui-customize → visualize-design-system → heroui-taste</code>. A design-system preview is part of the product, not a separate afterthought.
+      </DocsP>
 
       <DocsH2 id="what-it-is">What herocn is</DocsH2>
       <DocsP>
