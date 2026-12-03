@@ -6,6 +6,8 @@ import {readdirSync, readFileSync, writeFileSync} from "node:fs";
 import {basename, dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
 
+import {heroTheme, heroLight, heroDark} from "./heroui-parity-theme.mjs";
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const NS = "@herocn";
 const AUTHOR = "Sagar Kemble";
@@ -156,6 +158,7 @@ const style = {
       "radius-3xl": "calc(var(--radius) * 3)",
       "radius-4xl": "calc(var(--radius) * 4)",
       "animate-skeleton": "skeleton 2s linear infinite",
+      ...heroTheme,
     },
     light: {
       snow: "oklch(0.9911 0 0)",
@@ -216,6 +219,7 @@ const style = {
       "warning-soft-foreground": "color-mix(in oklab, var(--warning) 80%, var(--foreground) 70%)",
       "success-soft": "color-mix(in oklab, var(--success) 15%, transparent)",
       "success-soft-foreground": "color-mix(in oklab, var(--success) 80%, var(--foreground) 60%)",
+      ...heroLight,
     },
     dark: {
       background: "oklch(0.1228 0.0029 285.97)",
@@ -264,6 +268,7 @@ const style = {
       "warning-soft-foreground": "color-mix(in oklab, var(--warning) 80%, var(--foreground) 30%)",
       "success-soft": "color-mix(in oklab, var(--success) 12%, transparent)",
       "success-soft-foreground": "color-mix(in oklab, var(--success) 80%, var(--foreground) 30%)",
+      ...heroDark,
     },
   },
   css: {

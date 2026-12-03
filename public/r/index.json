@@ -25,6 +25,7 @@
     "@herocn/carousel",
     "@herocn/chart",
     "@herocn/checkbox",
+    "@herocn/close-button",
     "@herocn/code-block",
     "@herocn/collapsible",
     "@herocn/combobox",

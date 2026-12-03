@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "close-button",
+  "title": "Close Button",
+  "author": "Sagar Kemble",
+  "description": "HeroUI-styled shadcn Close Button primitive. Tokens come from @herocn/style.",
+  "dependencies": [
+    "@base-ui/react",
+    "cn",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@herocn/style"
+  ],
+  "files": [
+    {
+      "path": "components/ui/close-button.tsx",
+      "content": "import { Button as ButtonPrimitive } from \"@base-ui/react/button\";\nimport { cn } from \"cn\";\nimport { XIcon } from \"lucide-react\";\n\nfunction CloseButton({\n\tclassName,\n\tchildren,\n\t\"aria-label\": label,\n\t\"aria-labelledby\": labelledBy,\n\t...props\n}: ButtonPrimitive.Props) {\n\treturn (\n\t\t<ButtonPrimitive\n\t\t\tdata-slot=\"close-button\"\n\t\t\taria-label={label ?? (labelledBy ? undefined : \"Close\")}\n\t\t\taria-labelledby={labelledBy}\n\t\t\tclassName={cn(\n\t\t\t\t\"relative isolate inline-flex size-6 shrink-0 origin-center cursor-pointer select-none items-center justify-center rounded-xl bg-default p-1 text-muted-foreground focus-visible:focus-ring hover:bg-hero-default-hover active:scale-[0.93] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0\",\n\t\t\t\t\"[transition:scale_250ms_var(--hero-ease-out-quart),color_150ms_var(--ease-out),background-color_100ms_var(--ease-out),box-shadow_150ms_var(--ease-out)] motion-reduce:[transition:none]\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t>\n\t\t\t{children ?? <XIcon aria-hidden=\"true\" />}\n\t\t</ButtonPrimitive>\n\t);\n}\n\nexport { CloseButton };\n",
+      "type": "registry:ui",
+      "target": "@ui/close-button.tsx"
+    }
+  ],
+  "categories": [
+    "ui"
+  ],
+  "type": "registry:ui"
+}

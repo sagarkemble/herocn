@@ -4,6 +4,7 @@ type Mod = { previews: Record<string, React.ComponentType> };
 
 export const loaders: Record<string, () => Promise<Mod>> = {
   "button": () => import("./previews/button"),
+  "close-button": () => import("./previews/close-button"),
   "button-group": () => import("./previews/button-group"),
   "toggle": () => import("./previews/toggle"),
   "toggle-group": () => import("./previews/toggle-group"),

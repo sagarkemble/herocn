@@ -4,36 +4,36 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const buttonVariants = cva(
-	"group/button pressible focus-visible:focus-ring relative isolate inline-flex shrink-0 origin-center cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-3xl font-medium text-sm outline-none transition-all disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 has-data-[icon=inline-start]:ps-3.5 has-data-[icon=inline-end]:pe-3.5 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-70 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+	"group/button relative isolate inline-flex w-fit shrink-0 origin-center cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-3xl font-medium text-sm outline-none focus-visible:focus-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 data-[pending=true]:opacity-100 [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 [transition:scale_250ms_var(--ease-smooth),background-color_100ms_var(--ease-out),box-shadow_100ms_var(--ease-out)] motion-reduce:[transition:none] active:scale-[var(--hero-press-scale,0.97)] aria-expanded:scale-[var(--hero-press-scale,0.97)]",
 	{
 		variants: {
 			variant: {
 				default:
-					"bg-primary text-primary-foreground hover:bg-primary/80 active:bg-primary/80 aria-expanded:bg-primary/80",
+					"bg-primary text-primary-foreground hover:bg-hero-primary-hover active:bg-hero-primary-hover aria-expanded:bg-hero-primary-hover",
 				outline:
-					"border border-border hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground group-data-[variant=secondary]/input-group:text-foreground dark:active:bg-muted/50 dark:hover:bg-muted/50",
+					"border border-border text-default-foreground hover:bg-hero-outline-hover active:bg-hero-default-hover aria-expanded:bg-hero-default-hover",
 				secondary:
-					"bg-default text-primary-soft-foreground hover:brightness-95 active:brightness-95 aria-expanded:brightness-95 dark:active:brightness-110 dark:hover:brightness-110",
+					"bg-default text-primary-soft-foreground hover:bg-hero-default-hover active:bg-hero-default-hover aria-expanded:bg-hero-default-hover",
 				tertiary:
-					"bg-default text-default-foreground hover:brightness-95 active:brightness-95 aria-expanded:brightness-95 dark:active:brightness-110 dark:hover:brightness-110",
+					"bg-default text-default-foreground hover:bg-hero-default-hover active:bg-hero-default-hover aria-expanded:bg-hero-default-hover",
 				ghost:
-					"hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground group-data-[variant=secondary]/input-group:text-foreground dark:hover:bg-muted/50",
+					"text-default-foreground hover:bg-hero-default-hover active:bg-hero-default-hover aria-expanded:bg-hero-default-hover",
 				link: "text-primary underline-offset-4 hover:underline",
 				destructive:
-					"bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive active:bg-destructive/80 aria-expanded:bg-destructive/80",
+					"bg-destructive text-destructive-foreground hover:bg-hero-danger-hover focus-visible:ring-destructive active:bg-hero-danger-hover aria-expanded:bg-hero-danger-hover",
 				"destructive-soft":
-					"bg-destructive-soft text-destructive-soft-foreground hover:brightness-90 focus-visible:ring-destructive active:brightness-90 dark:active:brightness-110 dark:hover:brightness-110",
+					"bg-destructive-soft text-destructive-soft-foreground hover:bg-hero-danger-soft-hover focus-visible:ring-destructive active:bg-hero-danger-soft-hover",
 			},
 			size: {
-				default: "h-9 px-4 py-2",
+				default: "h-10 px-4 md:h-9",
 				xs: "h-7 gap-0.5 px-2.5 has-data-[icon=inline-start]:ps-2 has-data-[icon=inline-end]:pe-2 [&_svg:not([class*='size-'])]:size-3",
-				sm: "h-8 gap-1 px-3 has-data-[icon=inline-start]:ps-2.5 has-data-[icon=inline-end]:pe-2.5 [&_svg:not([class*='size-'])]:size-3.5",
-				lg: "h-10 gap-1.5 px-4 text-base [&_svg:not([class*='size-'])]:size-4",
-				icon: "size-9 [&_svg:not([class*='size-'])]:size-5",
+				sm: "h-9 px-3 [--hero-press-scale:0.98] md:h-8 [&_svg:not([class*='size-'])]:size-4",
+				lg: "h-11 px-4 text-base [--hero-press-scale:0.96] md:h-10",
+				icon: "size-10 p-0 md:size-9",
 				"icon-xs":
 					"size-7 has-data-[icon=inline-start]:ps-2.5 has-data-[icon=inline-end]:pe-2.5 [&_svg:not([class*='size-'])]:size-3.5",
-				"icon-sm": "size-8 [&_svg:not([class*='size-'])]:size-4",
-				"icon-lg": "size-10 [&_svg:not([class*='size-'])]:size-5.5",
+				"icon-sm": "size-9 p-0 [--hero-press-scale:0.98] md:size-8 [&_svg:not([class*='size-'])]:size-4",
+				"icon-lg": "size-11 p-0 [--hero-press-scale:0.96] md:size-10",
 			},
 		},
 		defaultVariants: {
@@ -47,12 +47,20 @@ function Button({
 	className,
 	variant = "default",
 	size = "default",
+	fullWidth,
+	isPending,
+	disabled,
+	focusableWhenDisabled,
 	...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { fullWidth?: boolean; isPending?: boolean }) {
 	return (
 		<ButtonPrimitive
 			data-slot="button"
-			className={cn(buttonVariants({ variant, size, className }))}
+			data-pending={isPending || undefined}
+			aria-busy={isPending || undefined}
+			disabled={disabled || isPending}
+			focusableWhenDisabled={focusableWhenDisabled ?? (isPending && !disabled)}
+			className={cn(buttonVariants({ variant, size }), fullWidth && "w-full", className)}
 			{...props}
 		/>
 	);

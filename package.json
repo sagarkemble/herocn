@@ -12,6 +12,7 @@
     "skills:build": "bun scripts/build-skills.mjs",
     "skills:check": "bun scripts/build-skills.mjs --check",
     "test:skills": "bun scripts/test-theme-script.mjs",
+    "test:parity": "bun scripts/test-heroui-parity.mjs",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
