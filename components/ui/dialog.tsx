@@ -2,9 +2,9 @@
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { cn } from "cn";
-import { XIcon } from "lucide-react";
 import type * as React from "react";
 import { Button } from "@/components/ui/button";
+import { CloseButton } from "@/components/ui/close-button";
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
 	return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -34,7 +34,7 @@ function DialogOverlay({
 			data-slot="dialog-overlay"
 			data-variant={variant}
 			className={cn(
-				"fixed inset-0 isolate z-50 opacity-100 transition-opacity duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-[variant=blur]:bg-black/50 data-[variant=opaque]:bg-black/50 data-ending-style:opacity-0 data-starting-style:opacity-0 data-[variant=blur]:backdrop-blur-md data-ending-style:duration-100 dark:data-[variant=blur]:bg-black/60 dark:data-[variant=opaque]:bg-black/60",
+				"fixed inset-0 isolate z-50 opacity-100 transition-opacity duration-150 ease-out motion-reduce:transition-none data-[variant=blur]:bg-hero-backdrop data-[variant=opaque]:bg-hero-backdrop data-ending-style:opacity-0 data-starting-style:opacity-0 data-[variant=blur]:backdrop-blur-md data-ending-style:duration-100",
 				className,
 			)}
 			{...props}
@@ -47,18 +47,21 @@ function DialogContent({
 	children,
 	overlayVariant = "opaque",
 	showCloseButton = true,
+	placement = "auto",
 	...props
 }: DialogPrimitive.Popup.Props & {
 	showCloseButton?: boolean;
 	overlayVariant?: "opaque" | "blur" | "transparent";
+	placement?: "auto" | "center" | "top" | "bottom";
 }) {
 	return (
 		<DialogPortal>
 			<DialogOverlay variant={overlayVariant} />
 			<DialogPrimitive.Popup
 				data-slot="dialog-content"
+				data-placement={placement}
 				className={cn(
-					"fixed start-1/2 top-[calc(50%-0.75rem*var(--nested-dialogs,0))] z-50 flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.04*var(--nested-dialogs,0))] flex-col gap-5 rounded-3xl bg-popover p-6 text-popover-foreground text-sm outline-none ring-1 ring-foreground/5 transition-[opacity,scale,translate] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-black/5 after:opacity-0 data-starting-style:translate-y-[calc(-50%+0.25rem)] data-ending-style:scale-[calc(0.95-0.04*var(--nested-dialogs,0))] data-starting-style:scale-[calc(1.05-0.04*var(--nested-dialogs,0))] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-100 data-nested-dialog-open:after:opacity-100 sm:max-w-md rtl:translate-x-1/2 dark:after:bg-white/10",
+					"fixed start-1/2 top-[calc(50%-0.75rem*var(--nested-dialogs,0))] z-50 flex w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.04*var(--nested-dialogs,0))] flex-col gap-3 rounded-[min(32px,var(--radius-3xl))] bg-hero-overlay p-6 text-popover-foreground text-sm outline-none shadow-hero-overlay transition-[opacity,scale,translate] duration-250 ease-(--hero-ease-out-quad) motion-reduce:transition-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-black/5 after:opacity-0 data-starting-style:translate-y-[calc(-50%+0.25rem)] data-ending-style:scale-[calc(0.95-0.04*var(--nested-dialogs,0))] data-starting-style:scale-[calc(1.05-0.04*var(--nested-dialogs,0))] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-100 data-nested-dialog-open:after:opacity-100 max-h-[calc(100dvh-2rem)] overflow-y-auto data-[placement=auto]:max-sm:top-auto data-[placement=auto]:max-sm:bottom-4 data-[placement=auto]:max-sm:translate-y-0 data-[placement=bottom]:top-auto data-[placement=bottom]:bottom-4 data-[placement=bottom]:translate-y-0 data-[placement=top]:top-4 data-[placement=top]:translate-y-0 sm:max-w-md rtl:translate-x-1/2 dark:after:bg-white/10",
 					className,
 				)}
 				{...props}
@@ -67,17 +70,8 @@ function DialogContent({
 				{showCloseButton && (
 					<DialogPrimitive.Close
 						data-slot="dialog-close"
-						render={
-							<Button
-								variant="tertiary"
-								className="absolute end-4 top-4"
-								size="icon-xs"
-							/>
-						}
-					>
-						<XIcon />
-						<span className="sr-only">Close</span>
-					</DialogPrimitive.Close>
+						render={<CloseButton className="absolute end-4 top-4" />}
+					/>
 				)}
 			</DialogPrimitive.Popup>
 		</DialogPortal>

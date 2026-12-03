@@ -2,7 +2,9 @@
 
 Next.js app that restyles shadcn/ui (Base UI, nova) to HeroUI v3 and **publishes those files as a shadcn registry** (`@herocn`).
 
-**Full spec for agents / new chats:** [PROJECT.md](./PROJECT.md).
+**Full spec for agents / new chats:** [docs/PROJECT.md](./docs/PROJECT.md).
+
+**Official HeroUI parity:** [source baselines and component references](./reference/heroui/README.md). Run `bun run test:parity` to check the site and generated registry are in sync.
 
 Live site: [https://herocn.sagarkemble.dev](https://herocn.sagarkemble.dev). Docs: [REGISTRY.md](./REGISTRY.md). Catalog: [/registry](https://herocn.sagarkemble.dev/registry). JSON: [/r/registry.json](https://herocn.sagarkemble.dev/r/registry.json).
 

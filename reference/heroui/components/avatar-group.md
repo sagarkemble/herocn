@@ -1,0 +1,34 @@
+# avatar-group
+
+**Audit status:** Partial/related. **Sagar implementation:** avatar.
+
+## Sources
+
+- Sagar source: [avatar.tsx](https://github.com/sagarkemble/herocn/blob/fc01f11f50586f0581ae0cd084f5a464ae42ce39/components/ui/avatar.tsx)
+- Maqed source: [avatar.tsx](https://github.com/Maqed/herocn/blob/5e3c6cccf529665e5e8032385dfa381e308859a8/apps/docs/src/registry/new-york-v4/ui/avatar.tsx)
+- Maqed docs: [component page](https://herocn.dev/docs/components/avatar) (linked by live catalog)
+- Official docs: [component page](https://heroui.com/en/docs/react/components/avatar-group) (live page returned HTTP 200)
+- Official implementation: [avatar-group.stories.tsx](https://github.com/heroui-inc/heroui/blob/da6ff3be2c9086fc44aad5921daa304bc1b00ab3/packages/react/src/components/avatar-group/avatar-group.stories.tsx), [avatar-group.tsx](https://github.com/heroui-inc/heroui/blob/da6ff3be2c9086fc44aad5921daa304bc1b00ab3/packages/react/src/components/avatar-group/avatar-group.tsx)
+- Official CSS: [avatar-group.css](https://github.com/heroui-inc/heroui/blob/da6ff3be2c9086fc44aad5921daa304bc1b00ab3/packages/styles/components/avatar-group.css)
+- Maqed docs source: [avatar.mdx](https://github.com/Maqed/herocn/blob/5e3c6cccf529665e5e8032385dfa381e308859a8/apps/docs/content/docs/components/avatar.mdx)
+- Official docs source: [avatar-group.mdx](https://github.com/heroui-inc/heroui/blob/da6ff3be2c9086fc44aad5921daa304bc1b00ab3/apps/docs/content/docs/en/react/components/(media)/avatar-group.mdx)
+
+## Appearance and states
+
+Sagar slot flags: `data-size`, `data-slot`. CSS signals: `bg-default`, `bg-destructive`, `bg-muted`, `bg-primary`, `bg-success`, `bg-warning`, `rounded-3xl`.
+
+Official CSS signals (see linked declarations for values and selectors): `--avatar-group-cut-radius`, `--avatar-radius`, `--radius`, `rounded-rect`.
+
+Same source bytes as Maqed at the pinned commit.
+
+## Motion
+
+Official and local CSS hints only: Sagar none detected; HeroUI none detected. Verify computed duration, easing, origin, enter/exit and reduced motion; no inferred parity.
+
+## Implementation / verification
+
+Local AvatarGroup and AvatarGroupCount exist; verify overflow count, overlap/border and keyboard behavior rather than calling it missing.
+
+- Compare official and local default, variants and composition; test applicable hover, focus, pressed, disabled, invalid, loading, selected/open states.
+- Use the same content at mobile and desktop widths, light and dark, and run keyboard and reduced-motion checks where applicable.
+- Browser acceptance: Unknown until browser tests. See [shared theme and motion](../shared.md).

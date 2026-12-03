@@ -5,6 +5,7 @@
    [
     "button",
     "button-group",
+    "close-button",
     "toggle",
     "toggle-group"
    ]
@@ -223,6 +224,17 @@
     }
    ]
   },
+ {
+  "slug": "close-button",
+  "title": "Close Button",
+  "group": "Buttons",
+  "description": "A compact, accessible dismiss control for overlays and notices.",
+  "usage": {
+   "name": "close-button-usage",
+   "pc": null
+  },
+  "sections": []
+ },
   {
    "slug": "button-group",
    "title": "ButtonGroup",
