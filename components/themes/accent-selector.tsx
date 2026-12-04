@@ -187,7 +187,7 @@ function ColorPicker({color, onChange}: {color: HSLColor; onChange: (c: HSLColor
               value={format}
               onValueChange={(v) => v && setFormat(v as ColorFormat)}
             >
-              <SelectTrigger aria-label="Color format" className="h-full min-w-22 bg-transparent shadow-none" size="sm">
+              <SelectTrigger aria-label="Color format" className="h-full min-w-22 bg-transparent shadow-none">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -151,7 +151,7 @@ export function ChatTemplate() {
                   <PaperclipIcon />
                 </Button>
                 <Select defaultValue="gpt-5.4" items={models}>
-                  <SelectTrigger aria-label="Model" size="sm">
+                  <SelectTrigger aria-label="Model">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

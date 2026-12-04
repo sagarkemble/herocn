@@ -24,7 +24,7 @@ HeroUI v3.2.7 motion (keyframes and timings from `@heroui/styles`) is kept in `h
 
 @utility pressible {
 	transition:
-		transform 250ms var(--ease-smooth),
+		transform 250ms ease,
 		background-color 100ms var(--ease-out),
 		box-shadow 100ms var(--ease-out);
 	@apply transform-gpu motion-reduce:transition-none active:scale-[0.97] aria-expanded:scale-[0.97];
@@ -37,12 +37,12 @@ HeroUI v3.2.7 motion (keyframes and timings from `@heroui/styles`) is kept in `h
 | `focus-field-ring` | inputs, textarea, field-like controls (`not-aria-invalid:focus-visible:focus-field-ring`) | 2px ring, offset 0 | `focus-field-ring` ✓ |
 | `invalid-field-ring` | invalid field, unfocused (`aria-invalid:not-focus-visible:invalid-field-ring`) | 1px solid outline in `--destructive` | `invalid-field-ring` (unfocused part) ✓ |
 | `invalid-field-ring-focus` | invalid field, focused (`aria-invalid:focus-visible:invalid-field-ring-focus`) | 2px ring in `--destructive`, offset 0, outline none | nested focus rule inside HeroUI `invalid-field-ring` ✓ |
-| `pressible` | button, toggle, menubar trigger | transition `transform 250ms var(--ease-smooth)`, `background-color 100ms var(--ease-out)`, `box-shadow 100ms var(--ease-out)`; `transform-gpu`; pressed **and `aria-expanded`** → `scale: 0.97` | HeroUI `.button`: same transition list; pressed `transform: scale(0.97)` (sm `0.98`, lg `0.96`); no `aria-expanded` scale |
+| `pressible` | button, toggle, menubar trigger | transition `transform 250ms ease`, `background-color 100ms var(--ease-out)`, `box-shadow 100ms var(--ease-out)`; `transform-gpu`; pressed **and `aria-expanded`** → `scale: 0.97` | HeroUI `.button`: same transition list; pressed `transform: scale(0.97)` (sm `0.98`, lg `0.96`); no `aria-expanded` scale |
 
 **Gotchas (verified by compiling with Tailwind v4.3.5):**
 - `active:scale-[0.97]` compiles to the **`scale`** property (`scale: 0.97`), but the `pressible` transition lists **`transform`**. On its own, the press scale wouldn't animate.
 - herocn's Button also has `transition-all`, which Tailwind emits *after* `pressible`. It overrides `transition-property/duration/timing-function` to `all` / `150ms` / `cubic-bezier(0.4, 0, 0.2, 1)`. So the **effective** herocn button press is a 150ms default-eased scale, not HeroUI's 250ms. The skill keeps herocn's classes as-is (herocn is primary) and records this in herocn-diff.md.
-- `var(--ease-smooth)` isn't defined by the herocn registry CSS, only by herocn's docs site (`global.css`: `--ease-smooth: cubic-bezier(0.22, 1, 0.36, 1)`, `--ease-out: cubic-bezier(0, 0, 0.2, 1)`). `tokens.md` adds both to `:root` so the declaration is valid. HeroUI's own `--ease-smooth` is `ease`.
+- The reference registry does not define `--ease-out`, although `pressible` references it for background and shadow transitions. Its transform timing is `ease`.
 
 ## 2. Skeleton shimmer (verbatim from herocn theme.css)
 

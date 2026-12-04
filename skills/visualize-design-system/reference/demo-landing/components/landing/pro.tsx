@@ -336,7 +336,7 @@ function DashboardTemplate() {
           <div className="flex items-center gap-1.5">
             <Button size="icon-sm" variant="ghost" aria-label="Refresh"><RefreshCwIcon /></Button>
             <Select items={[{ label: "Monthly", value: "monthly" }, { label: "Weekly", value: "weekly" }]} defaultValue="monthly">
-              <SelectTrigger size="sm" aria-label="Period" className="h-8">
+              <SelectTrigger aria-label="Period" className="h-8">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

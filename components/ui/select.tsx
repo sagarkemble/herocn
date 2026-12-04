@@ -5,7 +5,26 @@ import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import * as React from "react";
 
-const Select = SelectPrimitive.Root
+const SelectVariantContext = React.createContext<"default" | "secondary">(
+	"default",
+);
+
+function Select<Value = string, Multiple extends boolean | undefined = false>({
+	variant = "default",
+	...props
+}: SelectPrimitive.Root.Props<Value, Multiple> & {
+	variant?: "default" | "secondary";
+}) {
+	return (
+		<SelectVariantContext.Provider value={variant}>
+			<SelectPrimitive.Root<Value, Multiple>
+				data-slot="select"
+				data-variant={variant}
+				{...props}
+			/>
+		</SelectVariantContext.Provider>
+	);
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
 	return (
@@ -29,20 +48,17 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
 
 function SelectTrigger({
 	className,
-	size = "default",
 	children,
 	...props
-}: SelectPrimitive.Trigger.Props & {
-	size?: "sm" | "default";
-}) {
+}: SelectPrimitive.Trigger.Props) {
+	const variant = React.useContext(SelectVariantContext);
 	return (
 		<SelectPrimitive.Trigger
 			data-slot="select-trigger"
-			data-size={size}
 			className={cn(
-				"focus-visible:focus-ring aria-invalid:invalid-field-ring aria-invalid:focus-visible:invalid-field-ring-focus relative isolate inline-flex min-h-9 w-fit shrink-0 cursor-pointer select-none items-center justify-between gap-2 rounded-xl border border-transparent bg-input px-3 py-2 pe-7 text-foreground text-base shadow-hero-field outline-none sm:text-sm hover:not-data-popup-open:bg-hero-field-hover hover:not-data-popup-open:border-hero-field-border-hover focus-visible:border-hero-field-border-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [transition:background-color_150ms_var(--ease-smooth),border-color_150ms_var(--ease-smooth),box-shadow_150ms_var(--ease-out)] motion-reduce:[transition:none]",
-				// stock size rule kept (herocn has no sm trigger size: NOT FOUND)
-				"data-[size=sm]:min-h-7 data-[size=sm]:py-1",
+				"focus-visible:focus-ring aria-invalid:invalid-field-ring aria-invalid:focus-visible:invalid-field-ring-focus group/button relative isolate inline-flex min-h-9 w-fit shrink-0 origin-center cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-surface px-3 py-2 font-medium text-foreground text-sm shadow-xs outline-none brightness-100 transition-all hover:not-data-popup-open:brightness-96 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 has-data-[icon=inline-start]:ps-3 has-data-[icon=inline-end]:pe-3 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-70 dark:hover:not-data-popup-open:brightness-110 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+				variant === "secondary" &&
+					"bg-default shadow-none hover:bg-default/90 active:bg-default/90",
 				className,
 			)}
 			{...props}
@@ -50,7 +66,7 @@ function SelectTrigger({
 			{children}
 			<SelectPrimitive.Icon
 				render={
-					<ChevronDownIcon className="pointer-events-none absolute end-2 size-4 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none data-popup-open:rotate-180" />
+					<ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground transition-transform duration-200 data-popup-open:rotate-180" />
 				}
 			/>
 		</SelectPrimitive.Trigger>
@@ -61,10 +77,10 @@ function SelectContent({
 	className,
 	children,
 	side = "bottom",
-	sideOffset = 4,
+	sideOffset = 8,
 	align = "center",
 	alignOffset = 0,
-	alignItemWithTrigger = true,
+	alignItemWithTrigger = false,
 	...props
 }: SelectPrimitive.Popup.Props &
 	Pick<
@@ -85,13 +101,13 @@ function SelectContent({
 					data-slot="select-content"
 					data-align-trigger={alignItemWithTrigger}
 					className={cn(
-						"relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto overflow-x-hidden overscroll-contain rounded-[min(32px,calc(var(--radius-2xl)+0.375rem))] bg-hero-overlay text-popover-foreground shadow-hero-overlay transition-[opacity,scale,translate] duration-150 ease-(--ease-smooth) motion-reduce:transition-none data-[side=left]:data-starting-style:translate-x-1 data-[side=right]:data-starting-style:-translate-x-1 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-ending-style:scale-[0.95] data-starting-style:scale-[0.95] data-ending-style:opacity-0 data-starting-style:opacity-0 data-[align-trigger=true]:transition-none data-ending-style:duration-100 data-ending-style:pointer-events-none",
+						"relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-y-auto overflow-x-hidden rounded-3xl border-input bg-popover p-1 text-popover-foreground drop-shadow-xl transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-[side=left]:data-starting-style:translate-x-1 data-[side=right]:data-starting-style:-translate-x-1 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-ending-style:scale-[0.95] data-starting-style:scale-[0.95] data-ending-style:opacity-0 data-starting-style:opacity-0 data-[align-trigger=true]:transition-none data-ending-style:duration-100",
 						className,
 					)}
 					{...props}
 				>
 					<SelectScrollUpButton />
-					<SelectPrimitive.List className="p-1.5 outline-none">{children}</SelectPrimitive.List>
+					<SelectPrimitive.List>{children}</SelectPrimitive.List>
 					<SelectScrollDownButton />
 				</SelectPrimitive.Popup>
 			</SelectPrimitive.Positioner>
@@ -124,7 +140,7 @@ function SelectItem({
 		<SelectPrimitive.Item
 			data-slot="select-item"
 			className={cn(
-				"focus-visible:focus-ring relative flex w-full cursor-default select-none min-h-9 items-center gap-3 rounded-2xl py-1.5 ps-2.5 pe-7 text-sm outline-hidden transition-[box-shadow] data-highlighted:bg-default hover:bg-default data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+				"focus-visible:focus-ring relative flex w-full cursor-default select-none items-center gap-2.5 rounded-3xl py-2 ps-3 pe-8 text-sm outline-hidden transition-[box-shadow] hover:bg-accent hover:text-accent-foreground not-data-[variant=destructive]:hover:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
 				className,
 			)}
 			{...props}

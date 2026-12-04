@@ -314,7 +314,7 @@ export function OpenSource() {
               <span className="ms-1 opacity-70">Base</span>
               <Slider aria-label="Base tint" value={base} onValueChange={(v) => setBase(Array.isArray(v) ? [...v] : [v])} min={0} max={30} className="w-16 data-[orientation=horizontal]:w-16" />
               <Select items={fonts.map((f) => ({ label: f.k, value: f.k }))} value={font} onValueChange={(v) => v && setFont(v as string)}>
-                <SelectTrigger size="sm" aria-label="Font" className="h-7 gap-1 border-0 bg-foreground/10 text-foreground text-xs">
+                <SelectTrigger aria-label="Font" className="h-7 gap-1 border-0 bg-foreground/10 text-foreground text-xs">
                   <TypeIcon className="size-3.5 opacity-70" />
                   <SelectValue />
                 </SelectTrigger>
@@ -325,7 +325,7 @@ export function OpenSource() {
                 </SelectContent>
               </Select>
               <Select items={radii.map((r) => ({ label: r.k, value: r.k }))} value={radius} onValueChange={(v) => v && setRadius(v as string)}>
-                <SelectTrigger size="sm" aria-label="Radius" className="h-7 gap-1 border-0 bg-foreground/10 text-foreground text-xs">
+                <SelectTrigger aria-label="Radius" className="h-7 gap-1 border-0 bg-foreground/10 text-foreground text-xs">
                   <RadiusIcon className="size-3.5 opacity-70" />
                   <SelectValue />
                 </SelectTrigger>

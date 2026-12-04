@@ -24,7 +24,7 @@ export default function NavigationMenuLinkDemo() {
 				<NavigationMenuItem>
 					<NavigationMenuLink
 						className={navigationMenuTriggerStyle()}
-						render={<Link href="/docs/react/components" />}
+						render={<Link href="/docs/components" />}
 					>
 						Components
 					</NavigationMenuLink>
@@ -32,7 +32,7 @@ export default function NavigationMenuLinkDemo() {
 				<NavigationMenuItem>
 					<NavigationMenuLink
 						className={navigationMenuTriggerStyle()}
-						render={<Link href="/docs/react/components/direction" />}
+						render={<Link href="/docs/components/direction" />}
 					>
 						RTL
 					</NavigationMenuLink>

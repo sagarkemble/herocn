@@ -111,7 +111,7 @@ export function DashboardTemplate() {
               <RefreshCwIcon />
             </Button>
             <Select defaultValue="monthly" items={periodItems}>
-              <SelectTrigger aria-label="Period" size="sm">
+              <SelectTrigger aria-label="Period">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -138,7 +138,7 @@ export function DashboardTemplate() {
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Sales Performance</CardTitle>
               <Select defaultValue="last-2-weeks" items={rangeItems}>
-                <SelectTrigger aria-label="Sales range" size="sm">
+                <SelectTrigger aria-label="Sales range">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

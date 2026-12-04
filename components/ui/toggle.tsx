@@ -13,8 +13,6 @@ const toggleVariants = cva(
 				default:
 					"bg-default text-default-foreground hover:bg-default/80 active:bg-default/80",
 				ghost: "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50",
-				// stock-only key (not in herocn): stock classes kept unchanged
-				outline: "border border-border bg-transparent hover:bg-muted",
 			},
 			size: {
 				default: "h-9 px-4 py-2",

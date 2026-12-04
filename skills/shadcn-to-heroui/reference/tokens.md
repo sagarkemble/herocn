@@ -353,7 +353,7 @@ HeroUI v3.2.7 values (spot-check only) come from `heroui-tokens.md`. Every âœ—/â
 
 @utility pressible {
 	transition:
-		transform 250ms var(--ease-smooth),
+		transform 250ms ease,
 		background-color 100ms var(--ease-out),
 		box-shadow 100ms var(--ease-out);
 	@apply transform-gpu motion-reduce:transition-none active:scale-[0.97] aria-expanded:scale-[0.97];
@@ -386,11 +386,11 @@ HeroUI v3.2.7 values (spot-check only) come from `heroui-tokens.md`. Every âœ—/â
 How to merge into an existing project (SKILL.md step 2):
 
 1. **Keep** the project's `@import` lines, `@source`, `@plugin`, fonts and any app-specific variables. Make sure these three imports exist: `tailwindcss`, `tw-animate-css` and `shadcn/tailwind.css`. herocn relies on shadcn's `data-open` / `data-closed` / `data-checked` / `data-active` / `data-disabled` custom variants.
-2. **Replace** the values of every shadcn variable that appears below (`:root` and `.dark`). **Add** the herocn-only variables (`--snow`, `--eclipse`, `--default*`, `--success*`, `--warning*`, `--surface*`, `--segment*`, soft colors, the two easings).
+2. **Replace** the values of every shadcn variable that appears below (`:root` and `.dark`). **Add** the herocn-only variables (`--snow`, `--eclipse`, `--default*`, `--success*`, `--warning*`, `--surface*`, `--segment*`, soft colors).
 3. **Merge** the `@theme inline` entries: herocn's radius scale replaces shadcn's `--radius-smâ€¦4xl`, and its `--color-*` entries are added. If the project wires `--font-sans` to `next/font` (e.g. `--font-sans: var(--font-sans)` with Geist), keep that wiring and any app font vars (`--font-heading`), and tell the user herocn/HeroUI use Inter. Otherwise use herocn's `"Inter", sans-serif`.
 4. **Add** the utilities and `.skeleton--shimmer` rules at the end (from `motion.md`; they're also in this block).
 
-The block is herocn's `theme.css` minus its three `@import` lines, plus `--ease-smooth` / `--ease-out` in `:root`. herocn's `pressible` utility references them, but the herocn registry doesn't ship them, so the values are taken from herocn's own docs `global.css`.
+The block follows herocn's `theme.css`. Its `pressible` utility uses `ease` for transform and references `--ease-out` for background and shadow transitions.
 
 ```css
 @import "tailwindcss";
@@ -403,11 +403,6 @@ The block is herocn's `theme.css` minus its three `@import` lines, plus `--ease-
 	/* Primitive Colors (Do not change between light and dark) */
 	--snow: oklch(0.9911 0 0);
 	--eclipse: oklch(0.2103 0.0059 285.89);
-
-	/* Easings used by the herocn `pressible` utility. NOT shipped by the herocn registry;
-	   values copied from herocn apps/docs/src/app/global.css (docs site). */
-	--ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-	--ease-out: cubic-bezier(0, 0, 0.2, 1);
 
 	--radius: 0.5rem;
 	--background: oklch(0.9702 0 0);
@@ -672,7 +667,7 @@ The block is herocn's `theme.css` minus its three `@import` lines, plus `--ease-
 
 @utility pressible {
 	transition:
-		transform 250ms var(--ease-smooth),
+		transform 250ms ease,
 		background-color 100ms var(--ease-out),
 		box-shadow 100ms var(--ease-out);
 	@apply transform-gpu motion-reduce:transition-none active:scale-[0.97] aria-expanded:scale-[0.97];

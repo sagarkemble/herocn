@@ -508,11 +508,11 @@ function TravelApp() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Select items={[{ label: "Any", value: "any" }]} defaultValue="any">
-            <SelectTrigger size="sm" aria-label="Travel month" className="h-8 w-32"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Travel month" className="h-8 w-32"><SelectValue /></SelectTrigger>
             <SelectContent><SelectItem value="any">Any month</SelectItem></SelectContent>
           </Select>
           <Select items={[{ label: "All regions", value: "all" }]} defaultValue="all">
-            <SelectTrigger size="sm" aria-label="Region" className="h-8 w-32"><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="Region" className="h-8 w-32"><SelectValue /></SelectTrigger>
             <SelectContent><SelectItem value="all">All regions</SelectItem></SelectContent>
           </Select>
         </div>

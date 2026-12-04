@@ -21,36 +21,36 @@ import {
 const components: { title: string; href: string; description: string }[] = [
 	{
 		title: "Alert Dialog",
-		href: "/docs/react/components/alert-dialog",
+		href: "/docs/components/alert-dialog",
 		description:
 			"A modal dialog that interrupts the user with important content and expects a response.",
 	},
 	{
 		title: "Hover Card",
-		href: "/docs/react/components/hover-card",
+		href: "/docs/components/hover-card",
 		description:
 			"For sighted users to preview content available behind a link.",
 	},
 	{
 		title: "Progress",
-		href: "/docs/react/components/progress",
+		href: "/docs/components/progress",
 		description:
 			"Displays an indicator showing the completion progress of a task.",
 	},
 	{
 		title: "Scroll-area",
-		href: "/docs/react/components/scroll-area",
+		href: "/docs/components/scroll-area",
 		description: "Visually or semantically separates content.",
 	},
 	{
 		title: "Tabs",
-		href: "/docs/react/components/tabs",
+		href: "/docs/components/tabs",
 		description:
 			"A set of layered sections of content displayed one at a time.",
 	},
 	{
 		title: "Tooltip",
-		href: "/docs/react/components/tooltip",
+		href: "/docs/components/tooltip",
 		description:
 			"A popup that displays information related to an element on hover or focus.",
 	},

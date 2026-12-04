@@ -6,6 +6,8 @@ Next.js app that restyles shadcn/ui (Base UI, nova) to HeroUI v3 and **publishes
 
 **Official HeroUI parity:** [source baselines and component references](./reference/heroui/README.md). Run `bun run test:parity` to check the site and generated registry are in sync.
 
+Canonical component and styling reference: [design-reference/](./design-reference/README.md). It contains exact UI source, per-component contracts, and the shared theme CSS.
+
 Live site: [https://herocn.sagarkemble.dev](https://herocn.sagarkemble.dev). Docs: [REGISTRY.md](./REGISTRY.md). Catalog: [/registry](https://herocn.sagarkemble.dev/registry). JSON: [/r/registry.json](https://herocn.sagarkemble.dev/r/registry.json).
 
 ## Project perspective

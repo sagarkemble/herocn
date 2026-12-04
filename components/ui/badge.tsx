@@ -14,13 +14,6 @@ const badgeVariants = cva(
 				success: "bg-default text-success",
 				warning: "bg-default text-warning",
 				destructive: "bg-default text-destructive",
-				// stock-only keys (not in herocn): stock classes kept unchanged
-				secondary:
-					"bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
-				outline:
-					"border border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
-				ghost: "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-				link: "text-primary underline-offset-4 hover:underline",
 			},
 			size: {
 				default: "text-xs",

@@ -23,7 +23,7 @@ export const pages = raw.pages as DocPage[];
 export const pageBySlug = Object.fromEntries(pages.map((p) => [p.slug, p])) as Record<string, DocPage>;
 /** Sidebar order (group by group). */
 export const ordered: DocPage[] = groups.flatMap(([, slugs]) => slugs.map((s) => pageBySlug[s]));
-export const docsHref = (slug: string) => `/docs/react/components/${slug}`;
+export const docsHref = (slug: string) => `/docs/components/${slug}`;
 
 export type DocsNavItem = { href: string; title: string };
 export const skillHref = (name: string) => `/docs/skills/${name}`;

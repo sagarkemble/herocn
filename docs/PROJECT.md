@@ -41,7 +41,7 @@ This is a **Next.js demo app + shadcn registry + agent skills** that restyles **
 | **Agent skills** | Cursor/Claude skills in `skills/` (restyle, customize, visualize, taste) | `npx skills add sagarkemble/herocn --skill <name>` or download zips |
 | **Preview templates** | Dashboard / mail / chat / finances / CRM shells | Theme page tabs + registry `template-*` items |
 
-This page is also the **design-system preview** of the restyle. `components/ui/*` is the canonical HeroUI-look implementation that the registry ships.
+This page is also the **design-system preview** of the restyle. `design-reference/` is the canonical local source for component behavior and shared styling; `components/ui/*` is the implementation that the registry ships.
 
 ## 3. What this project is not
 
@@ -124,8 +124,8 @@ bun run registry:build      # generate + shadcn build → public/r/*.json
 | `/docs/dark-mode` | `app/docs/dark-mode/page.tsx` | `class` strategy + hotkey **D** |
 | `/docs/skills` | `app/docs/skills/page.tsx` | Skill catalog, pipeline, install |
 | `/docs/skills/[name]` | `app/docs/skills/[name]/page.tsx` | One published skill |
-| `/docs/react/components` | `app/docs/react/components/page.tsx` | Redirects to first component (no index grid this pass) |
-| `/docs/react/components/[slug]` | `…/[slug]/page.tsx` | One page per ui primitive; static params from `data.json` |
+| `/docs/components` | `app/docs/components/page.tsx` | Redirects to first component (no index grid this pass) |
+| `/docs/components/[slug]` | `…/[slug]/page.tsx` | One page per ui primitive; static params from `data.json` |
 | `/themes` | `app/themes/page.tsx` | Theme builder (URL query = theme state) |
 | `/registry` | `app/registry/page.tsx` | Human catalog of registry items |
 | `/r/registry.json` | `public/r/registry.json` | Machine catalog |
@@ -152,6 +152,10 @@ components/
   docs/                       Docs chrome, examples, previews, loaders
   themes/                     Theme builder UI + templates/
   theme-provider.tsx
+design-reference/
+  components/<name>/           Canonical source.tsx and searchable contract.md per primitive
+  styles/theme.css             Canonical shared tokens, utilities, and motion
+  LICENSE-herocn               Reference attribution
 hooks/                        use-mobile, use-highlighted-code
 lib/
   utils.ts                    export { cn } from "cn"
@@ -279,7 +283,7 @@ Every UI item `registryDependencies` includes `@herocn/style`.
 
 **Maintainer pipeline**
 
-1. Edit `components/ui/*`, tokens in `globals.css` / `scripts/generate-registry.mjs` style block, or templates.
+1. Check `design-reference/` first. For a component change, update its canonical source and contract, then sync `components/ui/*`; for shared styling, sync `app/globals.css` and the registry style payload. Templates live in `components/themes/templates/`.
 2. `bun run registry:generate` writes `registry.json` (parses imports for npm + registry deps).
 3. `bun run registry:build` also runs `shadcn build` → `public/r/*.json`.
 4. Commit **both** `registry.json` and `public/r/`, then deploy.
@@ -352,7 +356,7 @@ When you change UI, layout, tokens, or routes:
 
 | User intent | Touch |
 |---|---|
-| Primitive looks wrong | `components/ui/<name>.tsx` + skill `reference/components/<name>.md` + regenerate registry |
+| Primitive looks wrong | `design-reference/components/<name>/` + `components/ui/<name>.tsx` + skill `reference/components/<name>.md` + regenerate registry |
 | Token / radius / ring | `app/globals.css` + `scripts/generate-registry.mjs` `style` block + skill `tokens.md` / `motion.md` |
 | Docs example | `components/docs/examples/`, `previews/`, maybe `data.json` |
 | Docs guides / skills catalog | `app/docs/**`, `components/docs/data.ts` `docsNavGroups` |
@@ -372,5 +376,5 @@ When you change UI, layout, tokens, or routes:
 - **View code** — CSS dump from `/themes` (herocn token names).
 - **Guide** — a DocsShell article (Introduction, Installation, Colors, Theming, Dark mode).
 - **Skill page** — docs for one installable agent skill (`/docs/skills/[name]`).
-- **Component page** — primitive preview at `/docs/react/components/[slug]`.
+- **Component page** — primitive preview at `/docs/components/[slug]`.
 - **NOT FOUND** — required answer when a measured/official value does not exist; do not guess.

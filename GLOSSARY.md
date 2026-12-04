@@ -35,7 +35,7 @@ Documentation for one installable agent skill under `/docs/skills/[name]`.
 _Avoid_: UI for Agents (HeroUI’s group name)
 
 **Component page**:
-A primitive preview at `/docs/react/components/[slug]` (Install, Usage, examples).
+A primitive preview at `/docs/components/[slug]` (Install, Usage, examples).
 _Avoid_: API reference
 
 **Colors**:

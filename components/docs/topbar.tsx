@@ -34,7 +34,7 @@ function Actions() {
 		<div className="flex items-center gap-2">
 			<DocsSearch />
 			<a
-				href="https://github.com/Maqed/herocn"
+				href="https://github.com/sagarkemble/herocn"
 				target="_blank"
 				rel="noreferrer"
 				aria-label="GitHub"

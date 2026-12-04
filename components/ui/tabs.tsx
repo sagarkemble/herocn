@@ -51,12 +51,14 @@ const tabsListVariants = cva(
 function TabsList({
 	className,
 	variant = "default",
+	activateOnFocus = true,
 	children,
 	...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
 	return (
 		<TabsPrimitive.List
 			data-slot="tabs-list"
+			activateOnFocus={activateOnFocus}
 			data-variant={variant}
 			className={cn(tabsListVariants({ variant }), className)}
 			{...props}
@@ -105,11 +107,11 @@ function TabsIndicator({ className, ...props }: TabsPrimitive.Indicator.Props) {
 				"absolute top-0 left-0 -z-1",
 				"translate-x-(--active-tab-left) translate-y-(--active-tab-top)",
 				"h-(--active-tab-height) w-(--active-tab-width)",
-				"transition-[translate,width,height] duration-250 ease-(--hero-ease-out-fluid) motion-reduce:transition-none",
+				"transition-[translate,width,height] duration-200 ease-out motion-reduce:transition-none",
 				// Default variant: animated pill
 				"group-data-[variant=default]/tabs-list:rounded-3xl",
 				"group-data-[variant=default]/tabs-list:bg-segment",
-				"group-data-[variant=default]/tabs-list:shadow-hero-surface",
+				"group-data-[variant=default]/tabs-list:shadow-sm",
 				// Line variant: flat, accent coloured, no shadow
 				"group-data-[variant=line]/tabs-list:rounded-none",
 				"group-data-[variant=line]/tabs-list:bg-ring",

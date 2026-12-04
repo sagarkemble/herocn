@@ -14,12 +14,11 @@ function Input({
 			data-slot="input"
 			data-variant={variant}
 			className={cn(
-				"w-full min-w-0 rounded-xl border border-transparent bg-input px-3 py-2 text-base text-foreground shadow-hero-field outline-none placeholder:text-muted-foreground sm:text-sm",
-				"[transition:background-color_150ms_var(--ease-smooth),border-color_150ms_var(--ease-smooth),box-shadow_150ms_var(--ease-out)] motion-reduce:[transition:none]",
-				"hover:not-focus:bg-hero-field-hover hover:not-focus:border-hero-field-border-hover focus:border-hero-field-border-focus",
-				"focus:focus-field-ring aria-invalid:not-focus:invalid-field-ring aria-invalid:focus:invalid-field-ring-focus",
-				"data-[variant=secondary]:bg-default data-[variant=secondary]:shadow-none data-[variant=secondary]:hover:not-focus:bg-hero-default-hover",
-				"disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:opacity-50",
+				"w-full min-w-0 rounded-xl bg-input px-2.5 py-1.5 text-sm shadow-xs outline-none transition-[background-color,box-shadow,opacity,filter] placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[variant=secondary]:bg-default data-[variant=secondary]:shadow-none md:px-3 md:py-2 dark:brightness-100",
+				"aria-invalid:not-focus-visible:invalid-field-ring",
+				"aria-invalid:focus-visible:invalid-field-ring-focus",
+				"not-aria-invalid:focus-visible:focus-field-ring not-aria-invalid:focus-visible:ring-ring",
+				"hover:not-focus-visible:brightness-97 not-dark:data-[variant=secondary]:brightness-100 hover:not-focus-visible:data-[variant=secondary]:bg-default not-dark:hover:not-focus-visible:data-[variant=secondary]:brightness-96 dark:hover:not-focus-visible:brightness-110 dark:hover:not-focus-visible:data-[variant=secondary]:bg-default",
 				className,
 			)}
 			{...props}

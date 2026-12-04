@@ -35,7 +35,7 @@ const paths = [
     description: "Run shadcn-to-heroui. Default path for Radix apps, or when you must not overwrite components/ui.",
   },
   {
-    href: "/docs/react/components/button",
+    href: "/docs/components/button",
     badge: "Preview",
     title: "Browse components",
     description: "Every restyled primitive with live examples. Same files the registry ships.",
