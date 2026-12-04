@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowRightIcon, XIcon } from "lucide-react"
+import Link from "next/link"
 import {
   siAirbnb,
   siApple,
@@ -17,7 +17,6 @@ import {
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { BrandIcon, ctaPrimary, ctaSecondary } from "./ui-bits"
 
 /* Inline glyph slot inside the headline. Technique matches heroui.com's .hero-slot (0.72em tile, white-outlined
@@ -256,61 +255,6 @@ function Slot({
   )
 }
 
-/* Floating promo card (heroui.com shows a dismissible "Build faster with HeroUI Pro" card bottom-left). */
-export function ProPromo() {
-  const [open, setOpen] = React.useState(true)
-  if (!open) return null
-  return (
-    <Card className="fixed start-6 bottom-6 z-50 w-[288px] gap-0 overflow-hidden p-0">
-      <div className="relative flex h-[170px] flex-col items-center justify-center gap-2 bg-linear-to-br from-[#d9f3ff] via-[#cfe4ff] to-[#c9d0ff]">
-        <div
-          aria-hidden
-          className="absolute -top-10 right-0 size-40 rounded-full bg-[#7dd3fc]/50 blur-3xl"
-        />
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          aria-label="Dismiss"
-          onClick={() => setOpen(false)}
-          className="absolute top-2.5 right-2.5"
-        >
-          <XIcon />
-        </Button>
-        <span className="relative flex items-center gap-2.5 font-display text-[44px] leading-none font-semibold tracking-[-0.04em] text-primary">
-          <span
-            aria-hidden
-            className="flex h-[0.85em] w-[0.7em] items-end gap-[0.12em] opacity-80"
-          >
-            <span className="h-full w-[0.24em] rounded-[0.08em] bg-current" />
-            <span className="h-3/4 w-[0.24em] rounded-[0.08em] bg-current" />
-          </span>
-          Pro
-        </span>
-        <span className="relative text-sm font-medium text-[#3b5b8c]">
-          Now available
-        </span>
-      </div>
-      <CardContent className="flex flex-col gap-2 px-4 pt-4 pb-4">
-        <p className="text-base font-medium">Build faster with HeroUI Pro</p>
-        <p className="text-sm leading-6 text-muted-foreground">
-          Components, templates, and AI tooling for React and React Native. Made
-          for teams that care about the details.
-        </p>
-        <div className="mt-2 flex gap-2">
-          <Button
-            variant="outline"
-            className="flex-none"
-            onClick={() => setOpen(false)}
-          >
-            Close
-          </Button>
-          <Button className={cn(ctaPrimary, "flex-1")}>Explore Pro</Button>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
 export function Hero() {
   return (
     <section className="flex w-full flex-col items-center">
@@ -335,10 +279,9 @@ export function Hero() {
           that looks designed.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 max-sm:mt-7 max-sm:w-full max-sm:flex-col max-sm:gap-2.5">
-          <Button className={ctaPrimary}>Browse components</Button>
-          <Button variant="tertiary" className={ctaSecondary}>
-            Explore HeroUI Pro
-            <ArrowRightIcon data-icon="inline-end" />
+          <Button render={<Link href="/docs/components" />} className={ctaPrimary}>Browse components</Button>
+          <Button render={<Link href="/themes" />} variant="tertiary" className={ctaSecondary}>
+            Customize
           </Button>
         </div>
       </div>

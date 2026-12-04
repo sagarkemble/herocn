@@ -54,7 +54,7 @@ const ctaDark = "bg-foreground text-background hover:bg-foreground/85"
 /* ---------------- six component previews ---------------- */
 function CommandPreview() {
   return (
-    <Command className="w-[300px]">
+    <Command className="w-[300px]" value="__decorative_preview__">
       <CommandInput placeholder="Type a command…" />
       <CommandList>
         <CommandGroup heading="Actions">

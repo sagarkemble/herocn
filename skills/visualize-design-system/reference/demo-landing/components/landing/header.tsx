@@ -133,17 +133,19 @@ export function SiteHeader() {
         </nav>
         <div className="flex h-8 items-center gap-5 justify-self-end max-md:gap-1.5">
           <a
-            href="#"
+            href="https://github.com/sagarkemble/herocn"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub repository"
             className={cn(
               "flex items-center gap-1.5 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground max-lg:hidden",
               scrolled && "hidden"
             )}
           >
             <BrandIcon path={siGithub.path} title="GitHub" className="size-4" />
-            <span className="tabular-nums">31.2k</span>
           </a>
           <div className="flex transition-[opacity,visibility] duration-200 motion-reduce:transition-none">
-            <Button className={cn(ctaPrimary, "max-md:h-9 max-md:px-3 max-sm:w-auto")}>Get started</Button>
+            <Button render={<Link href="/docs" />} className={cn(ctaPrimary, "max-md:h-9 max-md:px-3 max-sm:w-auto")}>Get started</Button>
           </div>
           <Sheet>
             <SheetTrigger render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" />}>
@@ -177,7 +179,7 @@ export function SiteHeader() {
                   <span className="text-muted-foreground text-sm">Theme</span>
                   <ThemeSegment />
                 </div>
-                <Button className={cn(ctaPrimary, "mt-3")}>Get started</Button>
+                <Button render={<Link href="/docs" />} className={cn(ctaPrimary, "mt-3")}>Get started</Button>
               </nav>
             </SheetContent>
           </Sheet>

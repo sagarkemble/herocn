@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 import { SiteHeader } from "@/components/legacy-landing/header"
-import { Hero, ProPromo, TrustedBy } from "@/components/legacy-landing/hero"
+import { Hero, TrustedBy } from "@/components/legacy-landing/hero"
 import { Products } from "@/components/legacy-landing/products"
 import { OpenSource } from "@/components/legacy-landing/open-source"
 import { Pro } from "@/components/legacy-landing/pro"
@@ -28,7 +28,6 @@ export default function LegacyLandingPage() {
       <SiteHeader />
       <main className="w-full flex-1">
         <Hero />
-        <ProPromo />
         <TrustedBy />
         <Products />
         <OpenSource />
