@@ -40,7 +40,7 @@ import { BrandIcon, SectionHeader, WindowDots } from "./ui-bits"
 const mails = [
   { from: "Carlos Iglesias", time: "10:21 AM", subject: "Launch recap + next steps", preview: "We agreed on the final launch date (Tuesday the 24th)" },
   { from: "Stripe", time: "Yesterday", subject: "Invoice INV-0241 is due tomorrow", preview: "Invoice INV-0241 for $2,450.00 is due on April 30" },
-  { from: "Flights", time: "Apr 22", subject: "Flight itinerary: SFO → NRT", preview: "You're booked on flight FL-482 to Tokyo" },
+  { from: "Flights", time: "Apr 22", subject: "Flight itinerary: SFO to NRT", preview: "You're booked on flight FL-482 to Tokyo" },
   { from: "GitHub", time: "9:02 AM", subject: "Review requested on PR #242", preview: "Review requested on #242 - fix(theme): token fallbacks", github: true },
   { from: "Maya Okafor", time: "Mon", subject: "Design review: dashboard v3", preview: "Pinging ahead of Friday's review with the latest frames" },
   { from: "Amelia from Linear", time: "Mon", subject: "Your weekly summary", preview: "8 issues closed, 3 blocked issues need attention" },

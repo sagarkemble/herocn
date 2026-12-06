@@ -497,3 +497,43 @@
 .dark .hero-slot__icon{filter:drop-shadow(0 1px 1px #0006) drop-shadow(0 3px 6px #0008)}
 @keyframes slot-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.hero-slot__tile{animation:none}.hero-slot__layer{transition:none}}
+
+/* Landing motion stays optional and never blocks keyboard access. */
+[data-reveal="pending"] { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+[data-reveal="visible"] { animation: landing-reveal 800ms var(--ease-smooth) var(--reveal-delay, 0ms) both; }
+[data-reveal]:focus-within { opacity: 1; transform: none; filter: none; animation: none; }
+@keyframes landing-reveal {
+  from { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.footer-glow {
+  position: relative;
+  margin-top: 2rem;
+  overflow: hidden;
+  user-select: none;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 22vw, 19rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.footer-glow > span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 12%, transparent), color-mix(in oklab, var(--foreground) 2%, transparent));
+  background-clip: text;
+}
+.footer-glow > .footer-glow-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 65%, transparent), color-mix(in oklab, var(--foreground) 8%, transparent));
+  mask-image: radial-gradient(circle 240px at var(--glow-x, 50%) var(--glow-y, 50%), black 0%, transparent 70%);
+  transition: opacity 500ms ease;
+}
+@media (hover: hover) { .footer-glow:hover > .footer-glow-light { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; filter: none; animation: none; }
+  .footer-glow > .footer-glow-light { transition: none; }
+}

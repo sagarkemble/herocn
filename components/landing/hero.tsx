@@ -259,8 +259,10 @@ export function Hero() {
   return (
     <section className="flex w-full flex-col items-center">
       <div className="site-container flex flex-col items-center pt-14 text-center sm:pt-28">
-        <h1 className="display-hero">
-          <span className="sr-only">Never start from scratch again.</span>
+        <h1 className="display-hero max-sm:text-[9vw]">
+          <span className="sr-only">
+            HeroUI’s design in shadcn’s ecosystem.
+          </span>
           <span aria-hidden className="block whitespace-nowrap">
             HeroUI’s design{" "}
             <Slot glyphs={glyphsA} rotate={-8} delay={1200} slotId="ga" /> in
@@ -275,13 +277,26 @@ export function Hero() {
           </span>
         </h1>
         <p className="mt-4 max-w-2xl lead max-sm:text-[17px] max-sm:leading-[26px]">
-          HeroUI’s beautiful design, rebuilt for shadcn. Copy it and ship a UI
-          that looks designed.
+          HeroUI styling for your shadcn project. Explore the components,
+          customize a theme, and copy the source.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 max-sm:mt-7 max-sm:w-full max-sm:flex-col max-sm:gap-2.5">
-          <Button render={<Link href="/docs/components" />} className={ctaPrimary}>Browse components</Button>
-          <Button render={<Link href="/themes" />} variant="tertiary" className={ctaSecondary}>
-            Customize
+          <Button
+            nativeButton={false}
+            role="link"
+            render={<Link href="/docs/components" />}
+            className={ctaPrimary}
+          >
+            Browse components
+          </Button>
+          <Button
+            nativeButton={false}
+            role="link"
+            render={<Link href="/themes" />}
+            variant="tertiary"
+            className={ctaSecondary}
+          >
+            Explore themes
           </Button>
         </div>
       </div>

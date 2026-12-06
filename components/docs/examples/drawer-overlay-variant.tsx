@@ -60,7 +60,7 @@ export default function DrawerOverlayVariant() {
 					<DrawerHeader>
 						<DrawerTitle>Transparent overlay</DrawerTitle>
 						<DrawerDescription>
-							No dimmed backdrop — the page stays fully visible behind the
+							The page stays fully visible behind the
 							drawer surface.
 						</DrawerDescription>
 					</DrawerHeader>

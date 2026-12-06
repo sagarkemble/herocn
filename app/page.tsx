@@ -1,32 +1,29 @@
+import { LandingReveals } from "@/components/landing/motion"
 import { SiteHeader } from "@/components/landing/header"
-import { Hero, TrustedBy } from "@/components/landing/hero"
-import { Products } from "@/components/landing/products"
-import { OpenSource } from "@/components/landing/open-source"
-import { Pro } from "@/components/landing/pro"
-import { Agents } from "@/components/landing/agents"
-import { HeroSpace } from "@/components/landing/herospace"
-import { AiTooling, Blog, Community, FinalCta, FooterMark, SiteFooter, Testimonials } from "@/components/landing/rest"
+import { Hero } from "@/components/landing/hero"
+import {
+  ComponentShowcase,
+  ThemeShowcase,
+  TemplateShowcase,
+  SkillsShowcase,
+  InstallationSection,
+  LandingFooter,
+} from "@/components/landing/product-sections"
 
 export default function Page() {
   return (
     <div className="flex min-h-svh flex-col items-center overflow-x-clip">
+      <LandingReveals />
       <SiteHeader />
       <main className="w-full flex-1">
         <Hero />
-        <TrustedBy />
-        <Products />
-        <OpenSource />
-        <Pro />
-        <Agents />
-        <HeroSpace />
-        <AiTooling />
-        <Community />
-        <Testimonials />
-        <Blog />
-        <FinalCta />
+        <ComponentShowcase />
+        <ThemeShowcase />
+        <TemplateShowcase />
+        <SkillsShowcase />
+        <InstallationSection />
       </main>
-      <SiteFooter />
-      <FooterMark />
+      <LandingFooter />
     </div>
   )
 }

@@ -315,7 +315,19 @@ emit("skills/heroui-customize/reference/token-names.md", await buildTokenNamesMd
 
 const vis = "skills/visualize-design-system";
 const visRef = `${vis}/reference`;
-copyTree("components/landing", `${visRef}/demo-landing/components/landing`);
+// Keep the landing snapshot self-contained when installed without the theme-builder route.
+const landingSnapshot = `${visRef}/demo-landing/components/landing`;
+copyTree("components/landing", landingSnapshot, (rel, data) =>
+  rewriteUtf8(rel, data, (s) => s
+    .replaceAll('"@/components/themes/templates"', '"./support/templates"')
+    .replaceAll('"@/lib/theme-editor/', '"./support/theme-editor/')
+    .replaceAll('"@/lib/skills"', '"./support/skills"')),
+);
+copyTree("components/themes/templates", `${landingSnapshot}/support/templates`, (rel, data) =>
+  rewriteUtf8(rel, data, (s) => s.replaceAll('"@/lib/theme-editor/', '"../theme-editor/')),
+);
+copyTree("lib/theme-editor", `${landingSnapshot}/support/theme-editor`);
+emit(`${landingSnapshot}/support/skills.ts`, readFileSync(join(root, "lib/skills.ts")));
 emit(`${visRef}/demo-landing/page.tsx`, readFileSync(join(root, "app/page.tsx")));
 {
   const globals = readFileSync(join(root, "app/globals.css"), "utf8");

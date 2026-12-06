@@ -224,9 +224,13 @@ When adding UI, prefer stock variants/sizes from the ui files. Do not invent new
 
 `app/page.tsx` stacks:
 
-`SiteHeader` → `Hero` → `ProPromo` → `TrustedBy` → `Products` → `OpenSource` → `Pro` → `Agents` → `HeroSpace` → `AiTooling` → `Community` → `Testimonials` → `Blog` → `FinalCta` → `SiteFooter` → `FooterMark`
+`SiteHeader` → `Hero` → `ComponentShowcase` → `ThemeShowcase` → `TemplateShowcase` → `SkillsShowcase` → `InstallationSection` → `LandingFooter`
 
-Files live in `components/landing/`. Header wordmark is original bars + “hero” text (no copied logo). Nav includes Themes, Registry, Skills, Docs, GitHub.
+The hero preserves the original animated glyphs and typography. The homepage describes herocn's actual components, theme builder, five interface templates, four skills, and registry installation. It contains no borrowed customer endorsements, YC claims, Pro offering, React Native offering, or custom MCP claim.
+
+New product sections live in `components/landing/product-sections.tsx`. The theme sampler uses the existing theme engine and passes the selected values to `/themes`. Templates are labelled inert UI previews with demo data. The original marketing composition remains at `/legacy` using `components/legacy-landing/`.
+
+Header and footer use herocn branding and working docs, registry, themes, skills, and GitHub destinations. The downloadable landing snapshot bundles its theme engine, templates, and skill metadata dependencies under `components/landing/support/`.
 
 ## 12. Docs
 

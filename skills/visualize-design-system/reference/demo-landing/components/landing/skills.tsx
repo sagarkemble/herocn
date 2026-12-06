@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/code-block"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { skills } from "@/lib/skills"
+import { skills } from "./support/skills"
 import { ctaPrimary, ctaSecondary, SectionHeader } from "./ui-bits"
 
 export function Skills() {

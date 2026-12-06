@@ -63,7 +63,7 @@ export default function ItemVariants() {
 				<ItemContent>
 					<ItemTitle>Transparent</ItemTitle>
 					<ItemDescription>
-						No background—spacing and focus styles only.
+						Spacing and focus styles, with no background.
 					</ItemDescription>
 				</ItemContent>
 			</Item>

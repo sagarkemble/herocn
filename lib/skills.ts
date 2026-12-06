@@ -1,9 +1,9 @@
-export const SKILLS_REPO = "sagarkemble/herocn";
+export const SKILLS_REPO = "sagarkemble/herocn"
 
 export const skills = [
   {
     name: "shadcn-to-heroui",
-    title: "shadcn → HeroUI look",
+    title: "Restyle shadcn components",
     description:
       "Restyle an existing shadcn/ui project so it looks and feels like HeroUI v3, without leaving shadcn. Tokens, radii, rings, and press motion. Keeps every export and primitive.",
     bullets: [
@@ -20,13 +20,13 @@ export const skills = [
   },
   {
     name: "heroui-customize",
-    title: "HeroUI theme → your tokens",
+    title: "Customize your theme",
     description:
       "Re-theme a project that already has the HeroUI look. Ask for one source: a /themes link, pasted View code CSS, or a preset such as Uber, Spotify, or Discord. Values match the theme editor.",
     bullets: [
       "Requires --surface, --primary-soft and pressible in globals.css (run shadcn-to-heroui first if they are missing).",
       "theme-to-css.mjs prints the same CSS as the View code panel; merge-tokens.mjs writes it in place.",
-      "Maps raw HeroUI names (--accent → --primary) and never fills in missing values.",
+      "Maps raw HeroUI names (--accent to --primary) and never fills in missing values.",
     ],
     prompts: [
       "Apply the Spotify preset with heroui-customize.",
@@ -55,11 +55,11 @@ export const skills = [
   },
   {
     name: "heroui-taste",
-    title: "HeroUI page taste",
+    title: "Compose page layouts",
     description:
-      "Apply HeroUI's product taste — composition, placement, density, docs chrome — when the kit already looks like HeroUI but the landing or docs still feel generic. Does not restyle components/ui.",
+      "Build landing pages, documentation, and previews using HeroUI layout principles. Works with your existing styled components.",
     bullets: [
-      "Use when rebuilding landing, docs, or the theme playground — not when restyling primitives.",
+      "Use for landing pages, documentation, and the theme playground.",
       "Read reference/taste.md then the matching section in reference/pages.md.",
       "Never invent tokens or copy heroui.com assets; Inter Tight is display on herocn.",
     ],
@@ -70,6 +70,6 @@ export const skills = [
     install: `npx skills add ${SKILLS_REPO} --skill heroui-taste`,
     zipHref: "/skills/heroui-taste.zip",
   },
-] as const;
+] as const
 
-export type PublishedSkill = (typeof skills)[number];
+export type PublishedSkill = (typeof skills)[number]

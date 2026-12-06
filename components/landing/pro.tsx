@@ -204,7 +204,7 @@ const gridRows = [
   { id: "US-East-2", s: "Active", lat: "18ms", cost: "$32,120", trend: [5, 4, 6, 5, 7, 6, 8] },
   { id: "EU-Central-1", s: "Degraded", lat: "64ms", cost: "$14,210", trend: [6, 5, 7, 4, 5, 3, 4] },
   { id: "AP-South-1", s: "Active", lat: "41ms", cost: "$9,860", trend: [2, 3, 3, 4, 3, 5, 6] },
-  { id: "US-West-2", s: "Paused", lat: "—", cost: "$0", trend: [4, 4, 3, 2, 2, 1, 1] },
+  { id: "US-West-2", s: "Paused", lat: "N/A", cost: "$0", trend: [4, 4, 3, 2, 2, 1, 1] },
 ]
 
 function DataGridPreview({ wide = false }: { wide?: boolean }) {

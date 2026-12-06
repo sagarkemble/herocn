@@ -51,7 +51,7 @@ export default function ItemImage() {
 						</ItemMedia>
 						<ItemContent>
 							<ItemTitle className="line-clamp-1">
-								{song.title} —{" "}
+								{song.title} ·{" "}
 								<span className="text-muted-foreground">{song.album}</span>
 							</ItemTitle>
 							<ItemDescription>{song.artist}</ItemDescription>

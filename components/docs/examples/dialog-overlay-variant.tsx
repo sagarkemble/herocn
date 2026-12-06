@@ -48,7 +48,7 @@ export default function DialogOverlayVariant() {
 					<DialogHeader>
 						<DialogTitle>Transparent overlay</DialogTitle>
 						<DialogDescription>
-							No dimmed backdrop — the page stays fully visible behind the
+							The page stays fully visible behind the
 							dialog surface.
 						</DialogDescription>
 					</DialogHeader>
