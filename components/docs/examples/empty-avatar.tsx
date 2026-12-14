@@ -21,7 +21,7 @@ export default function EmptyAvatar() {
 			<EmptyHeader>
 				<EmptyMedia variant="default">
 					<Avatar className="size-12">
-						<AvatarImage src="https://github.com/Maqed.png" />
+						<AvatarImage src="/images/avatar-demo.svg" />
 						<AvatarFallback>LR</AvatarFallback>
 					</Avatar>
 				</EmptyMedia>

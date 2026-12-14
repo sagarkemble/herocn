@@ -4,12 +4,7 @@ import Link from "next/link"
 import { SparklesIcon } from "lucide-react"
 import { cn } from "cn"
 
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-} from "@/components/ui/code-block"
+import { CommandBox } from "@/components/docs/command-box"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { skills } from "@/lib/skills"
@@ -39,12 +34,7 @@ export function Skills() {
               <CardContent className="flex h-full flex-col gap-4">
                 <h3 className="font-medium text-base">{s.title}</h3>
                 <p className="text-muted-foreground text-sm leading-6">{s.description}</p>
-                <CodeBlock size="sm" className="mt-auto">
-                  <CodeBlockActions className="opacity-100">
-                    <CodeBlockCopyButton value={s.install} />
-                  </CodeBlockActions>
-                  <CodeBlockContent wrap>{s.install}</CodeBlockContent>
-                </CodeBlock>
+                <div className="mt-auto"><CommandBox kind="skills" slug={s.name} /></div>
               </CardContent>
             </Card>
           </li>

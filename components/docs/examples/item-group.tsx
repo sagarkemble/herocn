@@ -19,8 +19,8 @@ import {
 
 const people = [
 	{
-		username: "0xMaqed",
-		avatar: "https://github.com/Maqed.png",
+		username: "alexmorgan",
+		avatar: "/images/avatar-demo.svg",
 		role: "Copy/Paster",
 	},
 	{

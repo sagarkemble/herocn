@@ -22,16 +22,15 @@ export const skills = [
     name: "heroui-customize",
     title: "Customize your theme",
     description:
-      "Re-theme a project that already has the HeroUI look. Ask for one source: a /themes link, pasted View code CSS, or a preset such as Uber, Spotify, or Discord. Values match the theme editor.",
+      "Already have the HeroUI look in your project? Choose a theme in the builder or make your own, then share its URL with your coding agent. This skill applies that theme to your app.",
     bullets: [
-      "Requires --surface, --primary-soft and pressible in globals.css (run shadcn-to-heroui first if they are missing).",
-      "theme-to-css.mjs prints the same CSS as the View code panel; merge-tokens.mjs writes it in place.",
-      "Maps raw HeroUI names (--accent to --primary) and never fills in missing values.",
+      "Start with a HeroUI-styled project, using the restyle skill or the herocn registry.",
+      "Pick a ready-made theme or adjust the colors, base, radius, and font in the theme builder.",
+      "Paste the theme URL into your coding agent; the skill applies its tokens to your project.",
     ],
     prompts: [
-      "Apply the Spotify preset with heroui-customize.",
-      "Use this theme link from https://herocn.sagarkemble.dev/themes on my project.",
-      "Paste this View code CSS into globals.css with heroui-customize.",
+      "Use the heroui-customize skill to apply this theme to my project: <paste theme URL>",
+      "Apply the Spotify theme from the theme builder with heroui-customize.",
     ],
     install: `npx skills add ${SKILLS_REPO} --skill heroui-customize`,
     zipHref: "/skills/heroui-customize.zip",

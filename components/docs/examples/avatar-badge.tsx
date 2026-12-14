@@ -25,8 +25,8 @@ export default function AvatarWithBadge() {
 		<div className="flex flex-wrap items-center justify-center gap-2">
 			{variants.map((variant, index) => (
 				<Avatar key={`avatar-badge-variant-${variant}`}>
-					<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-					<AvatarFallback>Mqd</AvatarFallback>
+					<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+					<AvatarFallback>AM</AvatarFallback>
 					<AvatarBadge position={positions[index % 4]} variant={variant}>
 						{index + 1}
 					</AvatarBadge>

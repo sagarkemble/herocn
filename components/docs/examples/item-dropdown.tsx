@@ -24,9 +24,9 @@ import {
 
 const people = [
 	{
-		username: "0xMaqed",
-		avatar: "https://github.com/Maqed.png",
-		email: "maged@example.com",
+		username: "alexmorgan",
+		avatar: "/images/avatar-demo.svg",
+		email: "alex@example.com",
 	},
 	{
 		username: "shadcn",

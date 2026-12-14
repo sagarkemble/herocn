@@ -28,8 +28,8 @@ export default function DropdownMenuAvatar() {
 				render={<Button variant="ghost" size="icon" className="rounded-full" />}
 			>
 				<Avatar>
-					<AvatarImage src="https://github.com/maqed.png" alt="Maqed" />
-					<AvatarFallback>Mqd</AvatarFallback>
+					<AvatarImage src="/images/avatar-demo.svg" alt="Alex Morgan" />
+					<AvatarFallback>AM</AvatarFallback>
 				</Avatar>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end">

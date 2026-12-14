@@ -77,7 +77,7 @@ function ProfileForm({ className }: React.ComponentProps<"form">) {
 					variant="secondary"
 					type="email"
 					id="responsive-email"
-					defaultValue="Maqed@example.com"
+					defaultValue="alex@example.com"
 				/>
 			</div>
 			<div className="grid gap-3">
@@ -85,7 +85,7 @@ function ProfileForm({ className }: React.ComponentProps<"form">) {
 				<Input
 					variant="secondary"
 					id="responsive-username"
-					defaultValue="@0xMaqed"
+					defaultValue="@alexmorgan"
 				/>
 			</div>
 			<Button className="w-fit justify-self-end" type="submit">

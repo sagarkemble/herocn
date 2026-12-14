@@ -31,7 +31,7 @@ export default function SheetDemo() {
 						<Input
 							variant="secondary"
 							id="sheet-demo-name"
-							defaultValue="Maged Ibrahim"
+							defaultValue="Alex Morgan"
 						/>
 					</div>
 					<div className="grid gap-3">
@@ -39,7 +39,7 @@ export default function SheetDemo() {
 						<Input
 							variant="secondary"
 							id="sheet-demo-username"
-							defaultValue="@0xMaqed"
+							defaultValue="@alexmorgan"
 						/>
 					</div>
 				</div>

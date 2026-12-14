@@ -8,7 +8,6 @@ import {skillFileTree} from "@/components/docs/skill-tree";
 import {SkillInstall} from "@/components/docs/skill-install";
 import {DocsToc} from "@/components/docs/toc";
 import {Badge} from "@/components/ui/badge";
-import {buttonVariants} from "@/components/ui/button";
 import {CodeBlock, CodeBlockContent} from "@/components/ui/code-block";
 import {skills, type PublishedSkill} from "@/lib/skills";
 
@@ -47,17 +46,27 @@ export default async function SkillDocPage({params}: {params: Promise<{name: str
       <section className="mb-6 flex flex-col gap-3">
         <Badge className="w-fit">{skill.name}</Badge>
         <DocsH1>{skill.title}</DocsH1>
-        <DocsLead>{skill.description}</DocsLead>
+        {skill.name === "heroui-customize" ? (
+          <ol className="list-decimal space-y-2 ps-6 text-muted-foreground leading-7">
+            <li>Start with a project that already has the HeroUI look. If needed, use the restyle skill or install herocn components first.</li>
+            <li>Visit the <Link href="/themes" className="text-primary underline underline-offset-4">theme builder</Link> to choose a theme or make your own.</li>
+            <li>Click <strong>Share theme link</strong>, then paste the URL into your coding agent and ask it to apply the theme with this skill. Your project&apos;s theme tokens will update to match.</li>
+          </ol>
+        ) : (
+          <DocsLead>{skill.description}</DocsLead>
+        )}
       </section>
 
-      <DocsList>
-        {skill.bullets.map((bullet) => (
-          <li key={bullet}>{bullet}</li>
-        ))}
-      </DocsList>
+      {skill.name !== "heroui-customize" ? (
+        <DocsList>
+          {skill.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </DocsList>
+      ) : null}
 
       <DocsH2 id="install">Install</DocsH2>
-      <SkillInstall command={skill.install} zipHref={skill.zipHref} />
+      <SkillInstall skillName={skill.name} zipHref={skill.zipHref} />
 
       <DocsH2 id="prompts">Example prompts</DocsH2>
       <DocsP>Paste into an agent after the skill is installed.</DocsP>
@@ -75,11 +84,6 @@ export default async function SkillDocPage({params}: {params: Promise<{name: str
         <CodeBlockContent>{tree}</CodeBlockContent>
       </CodeBlock>
 
-      <p>
-        <Link href="/docs/skills" className={buttonVariants({variant: "tertiary"})}>
-          All skills
-        </Link>
-      </p>
     </DocsShell>
   );
 }

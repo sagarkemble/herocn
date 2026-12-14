@@ -25,29 +25,13 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { ComponentCollage } from "./component-collage"
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-} from "@/components/ui/code-block"
 import { DemoTemplates } from "@/components/themes/templates"
 import { computeSkillTheme } from "@/lib/theme-editor/compute"
 import { themeValuesById } from "@/lib/theme-editor/constants"
 import { skills } from "@/lib/skills"
+import { CommandBox } from "@/components/docs/command-box"
 import { Section, SectionHeader, TextLink, WindowDots } from "./ui-bits"
 import { ThemeSegment, Wordmark } from "./header"
-
-function Command({ value }: { value: string }) {
-  return (
-    <CodeBlock>
-      <CodeBlockActions>
-        <CodeBlockCopyButton value={value} />
-      </CodeBlockActions>
-      <CodeBlockContent wrap>{value}</CodeBlockContent>
-    </CodeBlock>
-  )
-}
 
 function Preferences({ prefix }: { prefix: string }) {
   const [notifications, setNotifications] = React.useState(true)
@@ -342,7 +326,7 @@ export function SkillsShowcase() {
           <p className="text-sm leading-relaxed text-muted-foreground">
             {skill.description}
           </p>
-          <Command value={skill.install} />
+          <CommandBox kind="skills" slug={skill.name} />
           <TextLink href={`/docs/skills/${skill.name}`}>
             Read the skill guide
           </TextLink>
@@ -378,13 +362,9 @@ export function InstallationSection() {
         <div className="flex min-w-0 flex-col gap-5 rounded-3xl border border-border p-6 sm:p-8">
           <CodeIcon className="size-6 text-muted-foreground" />
           <p className="text-sm font-medium">01 / Add the registry</p>
-          <Command
-            value={
-              'npx shadcn@latest registry add "@herocn=https://herocn.sagarkemble.dev/r/{name}.json"'
-            }
-          />
+          <CommandBox kind="registry" />
           <p className="text-sm font-medium">02 / Add your first component</p>
-          <Command value="npx shadcn@latest add @herocn/button" />
+          <CommandBox kind="add" slug="button" />
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <LayersIcon className="size-4" />
             Source files, ready to make your own.

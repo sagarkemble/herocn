@@ -5,7 +5,6 @@ import {
   DocsH2,
   DocsH3,
   DocsLead,
-  DocsList,
   DocsP,
 } from "@/components/docs/article"
 import { CommandBox } from "@/components/docs/command-box"
@@ -21,20 +20,20 @@ import {
   CodeBlockActions,
 } from "@/components/ui/code-block"
 import { HEROCN_NS, HEROCN_REGISTRY_TEMPLATE } from "@/lib/registry-public"
-import { SKILLS_REPO } from "@/lib/skills"
 
 export const metadata = {
   title: "Installation - herocn docs",
   description:
-    "Register @herocn on a Tailwind v4 base-nova app and add restyled shadcn primitives.",
+    "Create a Next.js app, initialize shadcn with Base UI, and install herocn components from the registry.",
 }
 
 const toc: TocItem[] = [
-  { id: "requirements", title: "Requirements", depth: 2 },
-  { id: "register", title: "Register the namespace", depth: 2 },
-  { id: "add", title: "Add components", depth: 2 },
-  { id: "radix", title: "Radix or no overwrite", depth: 2 },
-  { id: "discover", title: "Discover", depth: 2 },
+  { id: "create", title: "1. Create a Next.js project", depth: 2 },
+  { id: "initialize", title: "2. Initialize shadcn", depth: 2 },
+  { id: "register", title: "3. Register herocn", depth: 2 },
+  { id: "add", title: "4. Add components", depth: 2 },
+  { id: "radix", title: "Radix or customized components", depth: 2 },
+  { id: "discover", title: "Browse the registry", depth: 2 },
 ]
 
 const componentsJson = `{
@@ -43,60 +42,80 @@ const componentsJson = `{
   }
 }`
 
-const cssImports = `@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";`
-
 export default function DocsInstallationPage() {
   return (
     <DocsShell toc={<DocsToc items={toc} />}>
       <section className="mb-6 flex flex-col gap-3">
         <DocsH1>Installation</DocsH1>
         <DocsLead>
-          Point a shadcn (Base UI, nova) app at the herocn registry, then add
-          files. The human catalog of items stays on{" "}
+          Start with a new Next.js project, or skip to{" "}
           <Link
-            href="/registry"
+            href="#already-using-shadcn"
             className="text-foreground underline-offset-4 hover:underline"
           >
-            /registry
-          </Link>
-          .
+            Already using shadcn
+          </Link>{" "}
+          if your app is set up. The registry installs herocn component source
+          files into your project.
         </DocsLead>
       </section>
 
-      <DocsH2 id="requirements">Requirements</DocsH2>
-      <DocsList>
-        <li>Tailwind CSS v4</li>
-        <li>
-          shadcn style{" "}
-          <code className="font-mono text-foreground">base-nova</code> (Base
-          UI), TypeScript, CSS variables
-        </li>
-        <li>These imports already in your global CSS, in this order:</li>
-      </DocsList>
-      <CodeBlock className="mb-6">
-        <CodeBlockActions>
-          <CodeBlockCopyButton value={cssImports} />
-        </CodeBlockActions>
-        <CodeBlockContent>{cssImports}</CodeBlockContent>
-      </CodeBlock>
+      <DocsH2 id="create">1. Create a Next.js project</DocsH2>
+      <div className="mb-4">
+        <CommandBox kind="create" />
+      </div>
+      <DocsP>
+        When prompted, choose TypeScript, Tailwind CSS, and the App Router.
+      </DocsP>
+
+      <DocsH2 id="initialize">2. Initialize shadcn</DocsH2>
+      <div className="mb-4">
+        <CommandBox kind="init" />
+      </div>
+      <DocsP>
+        This sets up shadcn with Base UI and the nova style. Check that{" "}
+        <code className="font-mono text-foreground">components.json</code>{" "}
+        contains{" "}
+        <code className="font-mono text-foreground">
+          &quot;style&quot;: &quot;base-nova&quot;
+        </code>
+        .
+      </DocsP>
       <Alert className="mb-6">
-        <AlertTitle>Always prefix @herocn/</AlertTitle>
+        <AlertTitle>The registry requires Base UI</AlertTitle>
         <AlertDescription>
-          Bare names like <code className="font-mono">button</code> still mean
-          official shadcn. <code className="font-mono">{HEROCN_NS}/button</code>{" "}
-          is this registry.
+          herocn registry components use Base UI primitives and Tailwind CSS v4.
+          If your app uses Radix, use the restyle skill below instead of
+          replacing your components with registry files.
         </AlertDescription>
       </Alert>
-
-      <DocsH2 id="register">Register the namespace</DocsH2>
+      <DocsH3 id="already-using-shadcn">Already using shadcn?</DocsH3>
       <DocsP>
-        Run this once in the target app, or paste the same URL into
-        components.json.
+        If your project already uses Tailwind CSS v4 and{" "}
+        <code className="font-mono text-foreground">base-nova</code>, start at
+        step 3. If you have edited files in{" "}
+        <code className="font-mono text-foreground">components/ui</code>, read{" "}
+        <Link
+          href="#radix"
+          className="text-foreground underline-offset-4 hover:underline"
+        >
+          Radix or customized components
+        </Link>{" "}
+        before adding registry components: matching files can be overwritten.
+      </DocsP>
+
+      <DocsH2 id="register">3. Register herocn</DocsH2>
+      <DocsP>
+        From your project directory, run this once to add the{" "}
+        <code className="font-mono text-foreground">@herocn</code> namespace to{" "}
+        <code className="font-mono text-foreground">components.json</code>.
       </DocsP>
       <CommandBox kind="registry" />
-      <DocsH3 id="components-json">components.json</DocsH3>
+      <DocsH3 id="components-json">Or edit components.json</DocsH3>
+      <DocsP>
+        Merge this registry entry into your existing file rather than replacing
+        the rest of its configuration.
+      </DocsP>
       <CodeBlock className="mb-6">
         <CodeBlockActions>
           <CodeBlockCopyButton value={componentsJson} />
@@ -104,29 +123,26 @@ export default function DocsInstallationPage() {
         <CodeBlockContent>{componentsJson}</CodeBlockContent>
       </CodeBlock>
       <DocsP>
-        <code className="font-mono text-foreground">{"{name}"}</code> is
-        required in the template.{" "}
+        The <code className="font-mono text-foreground">{"{name}"}</code>{" "}
+        placeholder is required in the template. It lets{" "}
         <code className="font-mono text-foreground">{HEROCN_NS}/button</code>{" "}
-        resolves to{" "}
+        resolve to{" "}
         <code className="font-mono text-foreground">/r/button.json</code>.
       </DocsP>
 
-      <DocsH2 id="add">Add components</DocsH2>
+      <DocsH2 id="add">4. Add components</DocsH2>
       <DocsP>
-        The first UI item pulls{" "}
+        Start with one component, or add the full kit. The first UI item also
+        installs{" "}
         <code className="font-mono text-foreground">{HEROCN_NS}/style</code>{" "}
-        (tokens, <code className="font-mono text-foreground">pressible</code>,
-        focus rings).
+        with the shared design tokens, press motion, and focus rings.
       </DocsP>
       <DocsH3 id="add-button">One primitive</DocsH3>
       <CommandBox kind="add" slug="button" />
       <DocsH3 id="add-index">Full kit</DocsH3>
       <CommandBox kind="add" slug="index" />
       <DocsP>
-        After install, import from your ui alias as usual. The registry{" "}
-        <strong className="font-medium text-foreground">overwrites</strong>{" "}
-        matching files in{" "}
-        <code className="font-mono text-foreground">components/ui</code>.
+        After installation, import components from your project as usual:
       </DocsP>
       <CodeBlock className="mb-6">
         <CodeBlockActions>
@@ -136,22 +152,25 @@ export default function DocsInstallationPage() {
         </CodeBlockActions>
         <CodeBlockContent>{`import { Button } from "@/components/ui/button"`}</CodeBlockContent>
       </CodeBlock>
+      <Alert className="mb-6">
+        <AlertTitle>Always prefix @herocn/</AlertTitle>
+        <AlertDescription>
+          Bare names like <code className="font-mono">button</code> install the
+          standard shadcn component. Use{" "}
+          <code className="font-mono">{HEROCN_NS}/button</code> for herocn.
+          Registry installation can overwrite matching files in{" "}
+          <code className="font-mono">components/ui</code>.
+        </AlertDescription>
+      </Alert>
 
-      <DocsH2 id="radix">Radix or no overwrite</DocsH2>
+      <DocsH2 id="radix">Radix or customized components</DocsH2>
       <DocsP>
-        If the app is Radix, or you must keep local edits in ui files, skip the
-        registry shortcut. Install the restyle skill and follow class tables:
+        If your app uses Radix, or you need to keep edits you have made to{" "}
+        <code className="font-mono text-foreground">components/ui</code>, use
+        the restyle skill. It applies the herocn look to your existing
+        components while keeping their primitive library, props, and exports.
       </DocsP>
-      <CodeBlock className="mb-4">
-        <CodeBlockActions>
-          <CodeBlockCopyButton
-            value={`npx skills add ${SKILLS_REPO} --skill shadcn-to-heroui`}
-          />
-        </CodeBlockActions>
-        <CodeBlockContent
-          wrap
-        >{`npx skills add ${SKILLS_REPO} --skill shadcn-to-heroui`}</CodeBlockContent>
-      </CodeBlock>
+      <div className="mb-4"><CommandBox kind="skills" slug="shadcn-to-heroui" /></div>
       <p className="mb-6">
         <Link
           href="/docs/skills/shadcn-to-heroui"
@@ -161,31 +180,19 @@ export default function DocsInstallationPage() {
         </Link>
       </p>
 
-      <DocsH2 id="discover">Discover</DocsH2>
+      <DocsH2 id="discover">Browse the registry</DocsH2>
       <DocsP>
-        List and search items with the shadcn CLI. After the namespace is in{" "}
-        <code className="font-mono text-foreground">components.json</code>, the
-        official shadcn MCP can add{" "}
-        <code className="font-mono text-foreground">{HEROCN_NS}/…</code> the
-        same way. herocn does not ship its own MCP.
+        Browse the{" "}
+        <Link
+          href="/registry"
+          className="text-foreground underline-offset-4 hover:underline"
+        >
+          component catalog
+        </Link>{" "}
+        to choose what to add next. The shadcn CLI can also list and search{" "}
+        <code className="font-mono text-foreground">{HEROCN_NS}</code> items
+        once you have registered the namespace.
       </DocsP>
-      <DocsList>
-        <li>
-          Human catalog:{" "}
-          <Link
-            href="/registry"
-            className="text-foreground underline-offset-4 hover:underline"
-          >
-            /registry
-          </Link>
-        </li>
-        <li>
-          Machine catalog:{" "}
-          <code className="font-mono text-foreground">
-            https://herocn.sagarkemble.dev/r/registry.json
-          </code>
-        </li>
-      </DocsList>
     </DocsShell>
   )
 }

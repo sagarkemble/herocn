@@ -8,19 +8,13 @@ import {
   DocsP,
 } from "@/components/docs/article"
 import type { TocItem } from "@/components/docs/data"
+import { CommandBox } from "@/components/docs/command-box"
 import { DocsShell } from "@/components/docs/shell"
 import { DocsToc } from "@/components/docs/toc"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
-import {
-  CodeBlock,
-  CodeBlockActions,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-} from "@/components/ui/code-block"
 import { themeIds } from "@/lib/theme-editor/theme-values"
-import { SKILLS_REPO } from "@/lib/skills"
 
 export const metadata = {
   title: "Theming - herocn docs",
@@ -91,16 +85,7 @@ export default function DocsThemingPage() {
         <code className="font-mono text-foreground">pressible</code>. Restyle
         first if those are missing.
       </DocsP>
-      <CodeBlock className="mb-4">
-        <CodeBlockActions>
-          <CodeBlockCopyButton
-            value={`npx skills add ${SKILLS_REPO} --skill heroui-customize`}
-          />
-        </CodeBlockActions>
-        <CodeBlockContent
-          wrap
-        >{`npx skills add ${SKILLS_REPO} --skill heroui-customize`}</CodeBlockContent>
-      </CodeBlock>
+      <div className="mb-4"><CommandBox kind="skills" slug="heroui-customize" /></div>
       <DocsList>
         <li>A /themes URL</li>
         <li>Pasted View code CSS</li>

@@ -1,10 +1,10 @@
 "use client";
 
 import {buttonVariants} from "@/components/ui/button";
-import {CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton} from "@/components/ui/code-block";
+import {CommandBox} from "@/components/docs/command-box";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
 
-export function SkillInstall({command, zipHref}: {command: string; zipHref: string}) {
+export function SkillInstall({skillName, zipHref}: {skillName: string; zipHref: string}) {
   return (
     <Tabs defaultValue="command">
       <TabsList variant="line" className="w-max justify-start gap-4 border-0 [&_[data-slot=tabs-indicator]]:bg-foreground">
@@ -16,12 +16,7 @@ export function SkillInstall({command, zipHref}: {command: string; zipHref: stri
         </TabsTrigger>
       </TabsList>
       <TabsContent className="mt-5 p-0" value="command">
-        <CodeBlock>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={command} />
-          </CodeBlockActions>
-          <CodeBlockContent wrap>{command}</CodeBlockContent>
-        </CodeBlock>
+        <CommandBox kind="skills" slug={skillName} />
       </TabsContent>
       <TabsContent className="mt-5 flex flex-col gap-3 p-0" value="manual">
         <a className={buttonVariants({variant: "tertiary"})} download href={zipHref}>

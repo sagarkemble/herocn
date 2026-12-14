@@ -68,9 +68,9 @@ import {
 
 const data = {
 	user: {
-		name: "Maqed",
-		email: "m@example.com",
-		avatar: "https://github.com/Maqed.png",
+		name: "Alex Morgan",
+		email: "alex@example.com",
+		avatar: "/images/avatar-demo.svg",
 	},
 	teams: [
 		{
@@ -370,7 +370,7 @@ function NavUser({
 					>
 						<Avatar className="size-8 rounded-lg">
 							<AvatarImage src={user.avatar} alt={user.name} />
-							<AvatarFallback className="rounded-lg">Mqd</AvatarFallback>
+							<AvatarFallback className="rounded-lg">AM</AvatarFallback>
 						</Avatar>
 						<div className="grid flex-1 text-left text-sm leading-tight">
 							<span className="truncate font-medium">{user.name}</span>
@@ -389,7 +389,7 @@ function NavUser({
 								<div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
 									<Avatar className="size-8 rounded-lg">
 										<AvatarImage src={user.avatar} alt={user.name} />
-										<AvatarFallback className="rounded-lg">Mqd</AvatarFallback>
+										<AvatarFallback className="rounded-lg">AM</AvatarFallback>
 									</Avatar>
 									<div className="grid flex-1 text-left text-sm leading-tight">
 										<span className="truncate font-medium">{user.name}</span>

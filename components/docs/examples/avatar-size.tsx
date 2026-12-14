@@ -10,16 +10,16 @@ export default function AvatarSizeExample() {
 	return (
 		<div className="flex flex-wrap items-center gap-2">
 			<Avatar size="sm">
-				<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-				<AvatarFallback>Mqd</AvatarFallback>
+				<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+				<AvatarFallback>AM</AvatarFallback>
 			</Avatar>
 			<Avatar>
-				<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-				<AvatarFallback>Mqd</AvatarFallback>
+				<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+				<AvatarFallback>AM</AvatarFallback>
 			</Avatar>
 			<Avatar size="lg">
-				<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-				<AvatarFallback>Mqd</AvatarFallback>
+				<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+				<AvatarFallback>AM</AvatarFallback>
 			</Avatar>
 		</div>
 	);

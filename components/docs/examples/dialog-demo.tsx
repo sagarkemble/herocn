@@ -37,7 +37,7 @@ export default function DialogDemo() {
 								variant="secondary"
 								id="name-1"
 								name="name"
-								defaultValue="Maged Ibrahim"
+								defaultValue="Alex Morgan"
 							/>
 						</Field>
 						<Field>
@@ -46,7 +46,7 @@ export default function DialogDemo() {
 								variant="secondary"
 								id="username-1"
 								name="username"
-								defaultValue="@0xMaqed"
+								defaultValue="@alexmorgan"
 							/>
 						</Field>
 					</FieldGroup>

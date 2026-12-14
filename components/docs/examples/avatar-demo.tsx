@@ -13,8 +13,8 @@ export default function AvatarDemo() {
 	return (
 		<div className="flex flex-row flex-wrap items-center justify-center gap-6 md:gap-12">
 			<Avatar>
-				<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-				<AvatarFallback>Mqd</AvatarFallback>
+				<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+				<AvatarFallback>AM</AvatarFallback>
 			</Avatar>
 			<Avatar>
 				<AvatarImage

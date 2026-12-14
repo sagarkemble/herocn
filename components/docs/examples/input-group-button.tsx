@@ -15,7 +15,7 @@ export default function InputGroupButtonExample() {
 	const [isFavorite, setIsFavorite] = React.useState(false);
 
 	const handleCopy = () => {
-		navigator.clipboard.writeText("https://x.com/0xMaqed");
+		navigator.clipboard.writeText("https://example.com/alex");
 		setIsCopied(true);
 		setTimeout(() => setIsCopied(false), 2000);
 	};
@@ -23,7 +23,7 @@ export default function InputGroupButtonExample() {
 	return (
 		<div className="grid w-full max-w-sm gap-6">
 			<InputGroup>
-				<InputGroupInput placeholder="https://x.com/0xMaqed" readOnly />
+				<InputGroupInput placeholder="https://example.com/alex" readOnly />
 				<InputGroupAddon align="inline-end">
 					<InputGroupButton
 						aria-label="Copy"

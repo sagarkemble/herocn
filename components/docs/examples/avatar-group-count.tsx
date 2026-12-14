@@ -12,8 +12,8 @@ export default function AvatarGroupCountExample() {
 	return (
 		<AvatarGroup>
 			<Avatar>
-				<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-				<AvatarFallback>Mqd</AvatarFallback>
+				<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+				<AvatarFallback>AM</AvatarFallback>
 			</Avatar>
 			<Avatar>
 				<AvatarImage src="https://github.com/maxleiter.png" alt="@maxleiter" />

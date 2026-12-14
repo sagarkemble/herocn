@@ -24,8 +24,8 @@ export default function EmptyAvatarGroup() {
 				<EmptyMedia>
 					<div className="flex -space-x-2 *:data-[slot=avatar]:size-12 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background">
 						<Avatar>
-							<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-							<AvatarFallback>Mqd</AvatarFallback>
+							<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+							<AvatarFallback>AM</AvatarFallback>
 						</Avatar>
 						<Avatar>
 							<AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />

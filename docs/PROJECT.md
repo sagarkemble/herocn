@@ -124,7 +124,7 @@ bun run registry:build      # generate + shadcn build → public/r/*.json
 | `/docs/dark-mode` | `app/docs/dark-mode/page.tsx` | `class` strategy + hotkey **D** |
 | `/docs/skills` | `app/docs/skills/page.tsx` | Skill catalog, pipeline, install |
 | `/docs/skills/[name]` | `app/docs/skills/[name]/page.tsx` | One published skill |
-| `/docs/components` | `app/docs/components/page.tsx` | Redirects to first component (no index grid this pass) |
+| `/docs/components` | `app/docs/components/page.tsx` | Searchable, grouped catalog with component previews |
 | `/docs/components/[slug]` | `…/[slug]/page.tsx` | One page per ui primitive; static params from `data.json` |
 | `/themes` | `app/themes/page.tsx` | Theme builder (URL query = theme state) |
 | `/registry` | `app/registry/page.tsx` | Human catalog of registry items |
@@ -236,7 +236,7 @@ Header and footer use herocn branding and working docs, registry, themes, skills
 
 Docs open on **Introduction**, then handbook and skills, then the component catalog. Chrome follows heroui.com; distribution copy follows shadcn. Still **web only**: no HeroUI AI copy-prompt, Web/Native switch, API tables, MCP server, llms.txt, or DESIGN.md clone.
 
-**Sidebar** (`docsNavGroups` in `components/docs/data.ts`): Getting Started (Introduction, Installation) · Handbook (Colors, Theming, Dark mode) · Skills (Overview + four skill pages) · component groups from `data.json`.
+**Sidebar** (`docsNavGroups` in `components/docs/data.ts`): Getting Started (Introduction, Installation, Components) · Skills (Overview + four skill pages) · component groups from `data.json`. Colors, Theming, and Dark mode remain available by direct link.
 
 **Guides** are TSX pages in `app/docs/*` (same `DocsShell` as components). `/registry` stays the item catalog; `/themes` stays the playground. Colors swatches bind to CSS variables (never invent hex). Theming explains View code + `heroui-customize`; the editor Default preset is computed and is not the static `globals.css` palette.
 

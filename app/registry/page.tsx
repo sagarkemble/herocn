@@ -1,10 +1,11 @@
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
+import Link from "next/link";
 
 import {SiteHeader} from "@/components/landing/header";
+import {CommandBox, type DocsCommandKind} from "@/components/docs/command-box";
 import {Badge} from "@/components/ui/badge";
 import {Card, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
-import {CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton} from "@/components/ui/code-block";
 
 type RegistryItem = {
   name: string;
@@ -19,9 +20,11 @@ type Registry = {
   items: RegistryItem[];
 };
 
-const addNs = `npx shadcn@latest registry add "@herocn=https://herocn.sagarkemble.dev/r/{name}.json"`;
-const addKit = `npx shadcn@latest add @herocn/index`;
-const addButton = `npx shadcn@latest add @herocn/button`;
+const installSteps: {label: string; kind: DocsCommandKind; slug?: string}[] = [
+  {label: "1. Add the namespace", kind: "registry"},
+  {label: "2. Install the kit", kind: "add", slug: "index"},
+  {label: "3. Or one component", kind: "add", slug: "button"},
+];
 
 export default function RegistryPage() {
   const registry = JSON.parse(readFileSync(join(process.cwd(), "registry.json"), "utf8")) as Registry;
@@ -43,26 +46,17 @@ export default function RegistryPage() {
           <p className="max-w-2xl text-muted-foreground">
             Install HeroUI-styled shadcn primitives, tokens, and app templates with the CLI. {registry.items.length}{" "}
             items. Source catalog also lives at <code className="text-foreground">/r/registry.json</code>. Agent skills
-            (migrate + re-theme) are on <a className="text-foreground underline-offset-4 hover:underline" href="/docs/skills">/docs/skills</a>.
+            (migrate + re-theme) are on <Link className="text-foreground underline-offset-4 hover:underline" href="/docs/skills">/docs/skills</Link>.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
-          {[
-            ["1. Add the namespace", addNs],
-            ["2. Install the kit", addKit],
-            ["3. Or one component", addButton],
-          ].map(([label, cmd]) => (
+          {installSteps.map(({label, kind, slug}) => (
             <Card key={label} size="sm">
               <CardHeader>
                 <CardTitle>{label}</CardTitle>
                 <CardDescription>Run in any shadcn Base UI app on Tailwind v4.</CardDescription>
               </CardHeader>
-              <CodeBlock size="sm">
-                <CodeBlockActions>
-                  <CodeBlockCopyButton value={cmd} />
-                </CodeBlockActions>
-                <CodeBlockContent wrap>{cmd}</CodeBlockContent>
-              </CodeBlock>
+              <CommandBox kind={kind} slug={slug} />
             </Card>
           ))}
         </div>

@@ -19,8 +19,8 @@ export default function AvatarGroupExample() {
 				<AvatarFallback>LR</AvatarFallback>
 			</Avatar>
 			<Avatar>
-				<AvatarImage src="https://github.com/Maqed.png" alt="@0xMaqed" />
-				<AvatarFallback>Mqd</AvatarFallback>
+				<AvatarImage src="/images/avatar-demo.svg" alt="@alexmorgan" />
+				<AvatarFallback>AM</AvatarFallback>
 			</Avatar>
 		</AvatarGroup>
 	);
