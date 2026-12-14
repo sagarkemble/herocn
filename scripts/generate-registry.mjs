@@ -134,7 +134,7 @@ const style = {
     }),
   ),
   css: {
-    "@custom-variant dark": "&:is(.dark *)",
+    // shadcn init supplies the dark variant; duplicating it here emits invalid CSS.
     "@utility focus-ring": {
       "@apply": "ring-2 ring-ring ring-offset-2 ring-offset-background outline-none",
     },

@@ -192,7 +192,6 @@
     }
   },
   "css": {
-    "@custom-variant dark": "&:is(.dark *)",
     "@utility focus-ring": {
       "@apply": "ring-2 ring-ring ring-offset-2 ring-offset-background outline-none"
     },
